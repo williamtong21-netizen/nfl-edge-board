@@ -112,3 +112,117 @@
 {"t":"2026-11-30T00:19:03+00:00","g":"401910073","tip":"2026-12-02T02:00Z","outs":{"home":["Mark Williams"],"away":["Bradley Beal","Jordan Miller","Yanic Konan Niederhauser"]}}
 {"t":"2026-11-30T00:19:03+00:00","g":"401910075","tip":"2026-12-02T03:00Z","outs":{"home":["Jimmy Butler III","Kristaps Porzingis","Moses Moody","Stephen Curry"],"away":["Jaren Jackson Jr.","Lauri Markkanen","Svi Mykhailiuk"]}}
 {"t":"2026-11-30T00:19:03+00:00","g":"401910074","tip":"2026-12-02T04:00Z","outs":{"home":["Chris Youngblood","Damian Lillard","Robert Williams III","Vit Krejci","Yang Hansen"],"away":["Donte DiVincenzo","Jaylen Clark","LaMelo Ball"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","tip":"2026-11-30T01:30Z","outs":{"home":["Jimmy Butler III","Kristaps Porzingis","Moses Moody","Stephen Curry"],"away":["Bradley Beal","Cam Christie","Jordan Miller","Nick Martinelli","Yanic Konan Niederhauser"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3213","n":"Al Horford","tm":"GS","m":"Points","l":5.5,"dk":"-118","km":null,"po":0.481,"pm":0.361,"pr":4.3}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3213","n":"Al Horford","tm":"GS","m":"Rebounds","l":3.5,"dk":"-137","km":null,"po":0.526,"pm":0.45,"pr":3.5}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3213","n":"Al Horford","tm":"GS","m":"Threes","l":1.5,"dk":"+171","km":null,"po":0.322,"pm":0.218,"pr":0.9}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3936099","n":"Derrick Jones Jr.","tm":"LAC","m":"Points","l":7.5,"dk":"-127","km":null,"po":0.541,"pm":0.596,"pr":8.6}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3936099","n":"Derrick Jones Jr.","tm":"LAC","m":"Rebounds","l":3.5,"dk":"-119","km":0.505,"po":0.504,"pm":0.499,"pr":3.8}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3936099","n":"Derrick Jones Jr.","tm":"LAC","m":"Threes","l":0.5,"dk":"-212","km":0.635,"po":0.639,"pm":0.655,"pr":1.2}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"5254165","n":"Keaton Wagler","tm":"LAC","m":"Points","l":8.5,"dk":"+100","km":null,"po":0.491,"pm":0.569,"pr":9.3}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"5254165","n":"Keaton Wagler","tm":"LAC","m":"Rebounds","l":2.5,"dk":"+116","km":null,"po":0.461,"pm":0.559,"pr":3.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"5254165","n":"Keaton Wagler","tm":"LAC","m":"Assists","l":2.5,"dk":"+136","km":null,"po":0.389,"pm":0.344,"pr":2.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"5254165","n":"Keaton Wagler","tm":"LAC","m":"Threes","l":0.5,"dk":"-210","km":0.64,"po":0.632,"pm":0.601,"pr":1.0}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4897262","n":"Will Richard","tm":"GS","m":"Points","l":6.5,"dk":"-103","km":null,"po":0.482,"pm":0.497,"pr":6.5}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4897262","n":"Will Richard","tm":"GS","m":"Rebounds","l":2.5,"dk":"+133","km":null,"po":0.4,"pm":0.382,"pr":2.3}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4897262","n":"Will Richard","tm":"GS","m":"Threes","l":0.5,"dk":"-217","km":0.635,"po":0.623,"pm":0.573,"pr":0.9}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3913176","n":"Brandon Ingram","tm":"LAC","m":"Points","l":19.5,"dk":"-117","km":0.475,"po":0.443,"pm":0.316,"pr":16.2}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3913176","n":"Brandon Ingram","tm":"LAC","m":"Rebounds","l":5.5,"dk":"+114","km":0.415,"po":0.393,"pm":0.306,"pr":4.5}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3913176","n":"Brandon Ingram","tm":"LAC","m":"Assists","l":3.5,"dk":"-110","km":0.485,"po":0.461,"pm":0.367,"pr":3.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3913176","n":"Brandon Ingram","tm":"LAC","m":"Threes","l":1.5,"dk":"-105","km":0.455,"po":0.425,"pm":0.306,"pr":1.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4709138","n":"Brandin Podziemski","tm":"GS","m":"Points","l":16.5,"dk":"-101","km":null,"po":0.461,"pm":0.409,"pr":15.0}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4709138","n":"Brandin Podziemski","tm":"GS","m":"Rebounds","l":5.5,"dk":"+120","km":0.425,"po":0.398,"pm":0.291,"pr":4.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4709138","n":"Brandin Podziemski","tm":"GS","m":"Assists","l":3.5,"dk":"-130","km":0.565,"po":0.537,"pm":0.425,"pr":3.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4709138","n":"Brandin Podziemski","tm":"GS","m":"Threes","l":2.5,"dk":"-105","km":0.475,"po":0.464,"pm":0.419,"pr":2.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4066648","n":"Rui Hachimura","tm":"LAC","m":"Points","l":13.5,"dk":"-109","km":null,"po":0.5,"pm":0.53,"pr":14.0}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4066648","n":"Rui Hachimura","tm":"LAC","m":"Rebounds","l":5.5,"dk":"+113","km":0.455,"po":0.462,"pm":0.489,"pr":5.8}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4066648","n":"Rui Hachimura","tm":"LAC","m":"Threes","l":1.5,"dk":"-152","km":0.595,"po":0.593,"pm":0.583,"pr":2.2}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4066436","n":"De'Anthony Melton","tm":"GS","m":"Points","l":12.5,"dk":"-102","km":null,"po":0.445,"pm":0.32,"pr":10.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4066436","n":"De'Anthony Melton","tm":"GS","m":"Rebounds","l":3.5,"dk":"-128","km":0.555,"po":0.538,"pm":0.472,"pr":3.7}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4066436","n":"De'Anthony Melton","tm":"GS","m":"Assists","l":3.5,"dk":"+120","km":0.435,"po":0.424,"pm":0.379,"pr":3.2}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4066436","n":"De'Anthony Melton","tm":"GS","m":"Threes","l":2.5,"dk":"+128","km":0.425,"po":0.42,"pm":0.401,"pr":2.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"6589","n":"Draymond Green","tm":"GS","m":"Points","l":5.5,"dk":"+108","km":null,"po":0.437,"pm":0.369,"pr":4.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"6589","n":"Draymond Green","tm":"GS","m":"Rebounds","l":4.5,"dk":"-117","km":null,"po":0.494,"pm":0.434,"pr":4.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"6589","n":"Draymond Green","tm":"GS","m":"Assists","l":4.5,"dk":"-157","km":null,"po":0.577,"pm":0.577,"pr":5.6}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"6589","n":"Draymond Green","tm":"GS","m":"Threes","l":0.5,"dk":"-166","km":0.585,"po":0.571,"pm":0.516,"pr":0.8}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3448","n":"Brook Lopez","tm":"LAC","m":"Points","l":10.5,"dk":"-115","km":null,"po":0.537,"pm":0.665,"pr":13.0}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3448","n":"Brook Lopez","tm":"LAC","m":"Rebounds","l":4.5,"dk":"-136","km":null,"po":0.533,"pm":0.49,"pr":4.8}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"3448","n":"Brook Lopez","tm":"LAC","m":"Threes","l":1.5,"dk":"+134","km":0.42,"po":0.428,"pm":0.46,"pr":1.6}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4065778","n":"Max Strus","tm":"LAC","m":"Points","l":7.5,"dk":"-113","km":null,"po":0.507,"pm":0.532,"pr":7.9}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4065778","n":"Max Strus","tm":"LAC","m":"Rebounds","l":3.5,"dk":"-116","km":0.505,"po":0.509,"pm":0.523,"pr":4.0}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4065778","n":"Max Strus","tm":"LAC","m":"Assists","l":2.5,"dk":"+116","km":null,"po":0.441,"pm":0.459,"pr":2.6}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4065778","n":"Max Strus","tm":"LAC","m":"Threes","l":1.5,"dk":"-118","km":0.525,"po":0.524,"pm":0.519,"pr":1.9}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4396907","n":"Darius Garland","tm":"LAC","m":"Points","l":18.5,"dk":"-114","km":null,"po":0.512,"pm":0.549,"pr":19.5}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4396907","n":"Darius Garland","tm":"LAC","m":"Rebounds","l":2.5,"dk":"+107","km":null,"po":0.441,"pm":0.381,"pr":2.2}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4396907","n":"Darius Garland","tm":"LAC","m":"Assists","l":6.5,"dk":"-110","km":null,"po":0.482,"pm":0.433,"pr":6.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4396907","n":"Darius Garland","tm":"LAC","m":"Threes","l":2.5,"dk":"+102","km":0.48,"po":0.472,"pm":0.442,"pr":2.6}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4397886","n":"Charles Bassey","tm":"GS","m":"Points","l":10.5,"dk":"-119","km":null,"po":0.495,"pm":0.426,"pr":9.6}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4397886","n":"Charles Bassey","tm":"GS","m":"Rebounds","l":7.5,"dk":"-105","km":0.475,"po":0.446,"pm":0.33,"pr":6.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"5175737","n":"Yaxel Lendeborg","tm":"GS","m":"Points","l":19.5,"dk":"-109","km":0.485,"po":0.458,"pm":0.349,"pr":16.8}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"5175737","n":"Yaxel Lendeborg","tm":"GS","m":"Rebounds","l":6.5,"dk":"-137","km":null,"po":0.531,"pm":0.475,"pr":6.7}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"5175737","n":"Yaxel Lendeborg","tm":"GS","m":"Assists","l":3.5,"dk":"-119","km":0.52,"po":0.488,"pm":0.362,"pr":3.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"5175737","n":"Yaxel Lendeborg","tm":"GS","m":"Threes","l":1.5,"dk":"-140","km":0.535,"po":0.508,"pm":0.401,"pr":1.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910059","pid":"4397040","n":"Brandon Williams","tm":"GS","m":"Points","l":9.5,"dk":"+101","km":0.435,"po":0.459,"pm":0.557,"pr":10.2}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","tip":"2026-11-30T02:00Z","outs":{"home":["Ben Simmons","Jonathan Mogbo","Maxime Raynaud","Sean Pedulla","Zach LaVine"],"away":["Anthony Edwards","Donte DiVincenzo","Jaylen Clark","LaMelo Ball","Rocco Zikarsky"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"3155942","n":"Domantas Sabonis","tm":"SAC","m":"Points","l":14.5,"dk":"-123","km":0.525,"po":0.527,"pm":0.535,"pr":15.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"3155942","n":"Domantas Sabonis","tm":"SAC","m":"Rebounds","l":12.5,"dk":"-101","km":null,"po":0.465,"pm":0.433,"pr":12.2}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"3155942","n":"Domantas Sabonis","tm":"SAC","m":"Assists","l":4.5,"dk":"-161","km":null,"po":0.561,"pm":0.477,"pr":4.8}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"3155942","n":"Domantas Sabonis","tm":"SAC","m":"Threes","l":0.5,"dk":"+186","km":0.31,"po":0.296,"pm":0.239,"pr":0.3}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4066262","n":"Malik Monk","tm":"SAC","m":"Points","l":7.5,"dk":"-122","km":null,"po":0.525,"pm":0.55,"pr":8.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4066262","n":"Malik Monk","tm":"SAC","m":"Assists","l":2.5,"dk":"-136","km":null,"po":0.553,"pm":0.592,"pr":3.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4066262","n":"Malik Monk","tm":"SAC","m":"Threes","l":0.5,"dk":"-223","km":0.655,"po":0.649,"pm":0.624,"pr":1.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4397002","n":"Ayo Dosunmu","tm":"MIN","m":"Points","l":20.5,"dk":"-102","km":null,"po":0.479,"pm":0.488,"pr":20.3}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4397002","n":"Ayo Dosunmu","tm":"MIN","m":"Rebounds","l":4.5,"dk":"-111","km":null,"po":0.476,"pm":0.396,"pr":4.2}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4397002","n":"Ayo Dosunmu","tm":"MIN","m":"Assists","l":5.5,"dk":"+116","km":0.405,"po":0.376,"pm":0.26,"pr":4.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4397002","n":"Ayo Dosunmu","tm":"MIN","m":"Threes","l":2.5,"dk":"+125","km":0.4,"po":0.415,"pm":0.475,"pr":2.7}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"3032976","n":"Rudy Gobert","tm":"MIN","m":"Points","l":9.5,"dk":"-112","km":0.495,"po":0.477,"pm":0.404,"pr":8.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"3032976","n":"Rudy Gobert","tm":"MIN","m":"Rebounds","l":10.5,"dk":"-119","km":null,"po":0.471,"pm":0.308,"pr":8.8}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"3032976","n":"Rudy Gobert","tm":"MIN","m":"Assists","l":2.5,"dk":"+137","km":null,"po":0.389,"pm":0.354,"pr":2.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4432847","n":"Terrence Shannon Jr.","tm":"MIN","m":"Points","l":16.5,"dk":"-126","km":null,"po":0.484,"pm":0.312,"pr":13.5}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4432847","n":"Terrence Shannon Jr.","tm":"MIN","m":"Rebounds","l":4.5,"dk":"+120","km":null,"po":0.394,"pm":0.253,"pr":3.3}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4432847","n":"Terrence Shannon Jr.","tm":"MIN","m":"Assists","l":3.5,"dk":"-149","km":0.535,"po":0.505,"pm":0.387,"pr":3.2}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4432847","n":"Terrence Shannon Jr.","tm":"MIN","m":"Threes","l":1.5,"dk":"-129","km":0.505,"po":0.468,"pm":0.318,"pr":1.2}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"5106058","n":"Emanuel Sharp","tm":"SAC","m":"Points","l":6.5,"dk":"-110","km":null,"po":0.451,"pm":0.277,"pr":4.5}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"5106058","n":"Emanuel Sharp","tm":"SAC","m":"Threes","l":1.5,"dk":"+120","km":0.43,"po":0.396,"pm":0.26,"pr":1.0}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4065732","n":"De'Andre Hunter","tm":"SAC","m":"Points","l":15.5,"dk":"-101","km":null,"po":0.485,"pm":0.53,"pr":16.0}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4065732","n":"De'Andre Hunter","tm":"SAC","m":"Rebounds","l":4.5,"dk":"-138","km":null,"po":0.542,"pm":0.523,"pr":5.0}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4065732","n":"De'Andre Hunter","tm":"SAC","m":"Assists","l":2.5,"dk":"+109","km":null,"po":0.443,"pm":0.411,"pr":2.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4065732","n":"De'Andre Hunter","tm":"SAC","m":"Threes","l":1.5,"dk":"-167","km":0.595,"po":0.586,"pm":0.548,"pr":2.0}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4433247","n":"Jonathan Kuminga","tm":"MIN","m":"Points","l":15.5,"dk":"-125","km":null,"po":0.509,"pm":0.445,"pr":14.6}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4433247","n":"Jonathan Kuminga","tm":"MIN","m":"Rebounds","l":6.5,"dk":"+112","km":null,"po":0.419,"pm":0.314,"pr":5.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4433247","n":"Jonathan Kuminga","tm":"MIN","m":"Assists","l":2.5,"dk":"-136","km":null,"po":0.524,"pm":0.444,"pr":2.6}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4433247","n":"Jonathan Kuminga","tm":"MIN","m":"Threes","l":1.5,"dk":"+104","km":0.47,"po":0.449,"pm":0.365,"pr":1.3}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4592492","n":"Bones Hyland","tm":"MIN","m":"Points","l":14.5,"dk":"-106","km":0.475,"po":0.437,"pm":0.286,"pr":11.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4592492","n":"Bones Hyland","tm":"MIN","m":"Rebounds","l":2.5,"dk":"-101","km":null,"po":0.425,"pm":0.229,"pr":1.6}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4592492","n":"Bones Hyland","tm":"MIN","m":"Assists","l":4.5,"dk":"-102","km":null,"po":0.434,"pm":0.264,"pr":3.3}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4592492","n":"Bones Hyland","tm":"MIN","m":"Threes","l":2.5,"dk":"-119","km":0.505,"po":0.478,"pm":0.368,"pr":2.2}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"5142620","n":"Darius Acuff Jr.","tm":"SAC","m":"Points","l":25.5,"dk":"-104","km":null,"po":0.463,"pm":0.392,"pr":23.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"5142620","n":"Darius Acuff Jr.","tm":"SAC","m":"Rebounds","l":3.5,"dk":"-101","km":0.445,"po":0.438,"pm":0.411,"pr":3.3}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"5142620","n":"Darius Acuff Jr.","tm":"SAC","m":"Assists","l":6.5,"dk":"-120","km":null,"po":0.514,"pm":0.511,"pr":7.2}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"5142620","n":"Darius Acuff Jr.","tm":"SAC","m":"Threes","l":2.5,"dk":"-150","km":0.555,"po":0.537,"pm":0.464,"pr":2.7}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4594327","n":"Keegan Murray","tm":"SAC","m":"Points","l":14.5,"dk":"-108","km":0.475,"po":0.444,"pm":0.319,"pr":11.9}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4594327","n":"Keegan Murray","tm":"SAC","m":"Rebounds","l":4.5,"dk":"-154","km":null,"po":0.55,"pm":0.464,"pr":4.6}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4594327","n":"Keegan Murray","tm":"SAC","m":"Threes","l":1.5,"dk":"-132","km":0.515,"po":0.471,"pm":0.296,"pr":1.1}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4431671","n":"Jaden McDaniels","tm":"MIN","m":"Points","l":19.5,"dk":"-126","km":0.495,"po":0.505,"pm":0.544,"pr":20.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4431671","n":"Jaden McDaniels","tm":"MIN","m":"Rebounds","l":5.5,"dk":"-148","km":0.545,"po":0.548,"pm":0.558,"pr":6.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4431671","n":"Jaden McDaniels","tm":"MIN","m":"Assists","l":3.5,"dk":"-124","km":0.525,"po":0.515,"pm":0.473,"pr":3.7}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4431671","n":"Jaden McDaniels","tm":"MIN","m":"Threes","l":1.5,"dk":"-126","km":0.525,"po":0.523,"pm":0.513,"pr":1.8}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4431679","n":"Precious Achiuwa","tm":"SAC","m":"Points","l":6.5,"dk":"-119","km":null,"po":0.546,"pm":0.68,"pr":8.7}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"4431679","n":"Precious Achiuwa","tm":"SAC","m":"Rebounds","l":4.5,"dk":"-136","km":null,"po":0.547,"pm":0.561,"pr":5.3}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"3136196","n":"Trey Lyles","tm":"MIN","m":"Points","l":7.5,"dk":"-114","km":null,"po":0.493,"pm":0.454,"pr":7.0}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910060","pid":"3136196","n":"Trey Lyles","tm":"MIN","m":"Rebounds","l":4.5,"dk":"+102","km":null,"po":0.459,"pm":0.425,"pr":4.4}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910061","tip":"2026-12-01T00:00Z","outs":{"home":["Dennis Schroder","Kon Knueppel","Kylan Boswell","Michael Ajayi","PJ Hall"],"away":["Felix Okpara","Jamir Watkins","Justin Champagnie","Reece Beekman","Tristan Vukcevic"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910062","tip":"2026-12-01T00:00Z","outs":{"home":["Cade Cunningham","Duncan Robinson","Ebuka Okorie","Jalen Duren","Taurean Prince"],"away":[]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910063","tip":"2026-12-01T00:30Z","outs":{"home":["Moritz Wagner","Nolan Traore"],"away":["Aday Mara","Cason Wallace","Chet Holmgren","Jalen Williams","Jaylin Williams","Nikola Topic","Thomas Sorber"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910064","tip":"2026-12-01T00:30Z","outs":{"home":["Julian Phillips","Quadir Copeland","Steven Adams"],"away":[]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910065","tip":"2026-12-01T01:00Z","outs":{"home":["Caleb Martin","Dereck Lively II","Sergio de Larrea","Tarik Biberovic","Tobi Lawal"],"away":["Mitchell Robinson"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910066","tip":"2026-12-01T01:00Z","outs":{"home":["Myles Turner"],"away":["Jayden Quaintance","Tobias Harris"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910067","tip":"2026-12-01T03:00Z","outs":{"home":["Ben Simmons","Maxime Raynaud","Zach LaVine"],"away":["Bennedict Mathurin","Dejounte Murray","Zion Williamson"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910068","tip":"2026-12-02T00:00Z","outs":{"home":["Evan Mobley","Nae'Qwan Tomlin"],"away":["Ben Sheppard","Johnny Furphy","Tyrese Haliburton"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910069","tip":"2026-12-02T00:00Z","outs":{"home":[],"away":["Cameron Boozer","GG Jackson","Jerami Grant","Scotty Pippen Jr.","Zach Edey"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910070","tip":"2026-12-02T00:30Z","outs":{"home":[],"away":["Asa Newell","CJ McCollum","Henri Veesaar","Jock Landale","Mouhamed Gueye"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910071","tip":"2026-12-02T01:00Z","outs":{"home":["Caleb Wilson","Norman Powell"],"away":["Andre Drummond","Josh Hart"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910072","tip":"2026-12-02T01:30Z","outs":{"home":["Steven Adams"],"away":["Kawhi Leonard","RJ Barrett"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910073","tip":"2026-12-02T02:00Z","outs":{"home":["Mark Williams"],"away":["Bradley Beal","Jordan Miller","Yanic Konan Niederhauser"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910075","tip":"2026-12-02T03:00Z","outs":{"home":["Jimmy Butler III","Kristaps Porzingis","Moses Moody","Stephen Curry"],"away":["Jaren Jackson Jr.","Lauri Markkanen","Svi Mykhailiuk"]}}
+{"t":"2026-11-30T00:22:44+00:00","g":"401910074","tip":"2026-12-02T04:00Z","outs":{"home":["Chris Youngblood","Damian Lillard","Robert Williams III","Vit Krejci","Yang Hansen"],"away":["Donte DiVincenzo","Jaylen Clark","LaMelo Ball"]}}
