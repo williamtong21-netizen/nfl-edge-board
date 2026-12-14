@@ -172,6 +172,29 @@ def game_tilt(g, an):
 # receiving yards / receptions with a backup QB starting, vs the player's normal (2024-25 nflverse, 831 player-games)
 QB_SWAP = {"WR": (0.96, 0.98), "TE": (1.06, 1.05), "RB": (0.82, 0.89)}
 QB_SWAP_Q = 0.25   # extra cut per unit of QB downgrade (k["eff"], 0.8-1.1), a quarter of the old flat effect
+# Limited snaps lately (a player back from injury, or losing his role): when his last 2 games were under 75% of his usual
+# snap share, he gets back only about a quarter of the gap the next game (2024-25 nflverse, 438 player-games). Projecting
+# the full role overshot receiving yards by ~10 a game; a 25% bounce-back left targets, catches, rec and rush yards unbiased.
+SNAP_RAMP = 0.25
+RAMP_MKTS = ("Rec yds", "Receptions", "Long rec", "Rush yds", "Carries", "Rush+rec yds")
+
+
+def snap_ramp(log, season):
+    """(multiplier on his volume props, recent share, usual share, expected share), or None if his snaps look normal."""
+    sn = [(r.get("us") or {}).get("snap") for r in log if r["y"] == season]   # newest first
+    sn = [x for x in sn if x is not None]
+    if len(sn) < 5: return None
+    last2, prior = sn[:2], [x for x in sn[2:] if x >= 0.3]
+    if len(prior) < 3: return None
+    prior.sort(); usual = prior[len(prior) // 2]
+    r2 = sum(last2) / 2
+    if usual < 0.5 or r2 >= 0.75 * usual or min(last2) < 0.1: return None
+    exp = r2 + SNAP_RAMP * (usual - r2)
+    used = [x for x in sn if x >= min(0.3, usual / 2)]          # the games the projection averages, newest first
+    assumed = sum(x * 0.85 ** i for i, x in enumerate(used)) / sum(0.85 ** i for i in range(len(used)))
+    return round(max(0.5, min(1.0, exp / assumed)), 3), r2, usual, exp
+
+
 MKT_PROP_W = 0.6  # yardage / reception props: weight on the market's chance (our model alone hit ~50% on weeks 1-4)
 # rushing props lean harder on the market: on Kalshi weeks 1-4 our rushing reads were barely better than a coin flip
 # (accuracy kept improving as they were pulled toward 50/50), and 85% market beat 60% on rush yds and rush+rec
@@ -301,6 +324,8 @@ def prop_projections(props, games, an, season):
                     eff = f', so we expect {"less" if k["eff"] < 1 else "more"} from the passing game' if abs(k["eff"] - 1) >= 0.03 else ''
                     notes.append(who + eff + (f'; {n} of his games came with other QBs, so they count less' if n else '')); continue
                 if n: notes.append(f'{k["n"]} {"is back" if k["k"] == "back" else "is out"}; {n} of his games this year came {"without" if k["k"] == "back" else "with"} him, so they count less')
+            ramp = snap_ramp(pl["log"], season) if pos in ("WR", "TE", "RB") else None
+            if ramp: notes.append(f'On limited snaps lately ({round(ramp[1] * 100)}% the last 2 games vs his usual {round(ramp[2] * 100)}%); players in that spot get back about a quarter of it, so we expect ~{round(ramp[3] * 100)}%')
             if notes: pl["lc"] = notes
             def lc_vol(m):
                 v = 1.0
@@ -405,6 +430,7 @@ def prop_projections(props, games, an, season):
                     lv = round(lv, 3)
                     if wxm and lv != 1 and abs(lv - lc_vol(pr["m"])) > 0.005: pr["wxv"] = round(lv / lc_vol(pr["m"]), 3)
                     if lv != 1.0: pr["lcv"] = lv
+                    if ramp and pr["m"] in RAMP_MKTS: lv = round(lv * ramp[0], 3); pr["snapv"] = ramp[0]
                     raw = base * mult * vol * lv * (env if pr["m"] not in ("INT",) else 1.0)
                     # usage model for the main yardage / reception markets: opportunity (share x team plays, game script)
                     # x efficiency (shrunk to position, vs this defense); lineup and weather changes still apply on top
