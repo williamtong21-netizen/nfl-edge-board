@@ -175,6 +175,9 @@ QB_SWAP_Q = 0.25   # extra cut per unit of QB downgrade (k["eff"], 0.8-1.1), a q
 # Limited snaps lately (a player back from injury, or losing his role): when his last 2 games were under 75% of his usual
 # snap share, he gets back only about a quarter of the gap the next game (2024-25 nflverse, 438 player-games). Projecting
 # the full role overshot receiving yards by ~10 a game; a 25% bounce-back left targets, catches, rec and rush yards unbiased.
+# A player traded or signed mid-season plays about half his usual snaps in his first game with the new team, then ~60%
+# and ~70% (2024-25 nflverse, 15 movers with 40%+ snaps before the move; median 0.46 / 0.56 / 0.61)
+NEW_TEAM_SNAP = (0.5, 0.6, 0.7)
 SNAP_RAMP = 0.25
 RAMP_MKTS = ("Rec yds", "Receptions", "Long rec", "Rush yds", "Carries", "Rush+rec yds")
 
@@ -297,7 +300,9 @@ def prop_projections(props, games, an, season):
             shrink_p = SHRINK_P - (0.05 if coach.get("yrs") == 1 else 0)
             wxm = (g.get("sit") or {}).get("wx") or {}
             # lineup changes around this player: reweight his games and shift volume toward or away from him
-            lck = [k for k in ((an or {}).get("lineup", {}).get(team["abbr"]) or {}).get("keys", []) if k["n"] != pl["n"] and k["role"] != "OL"]
+            # a newcomer with under 2 games here doesn't reshape teammates' history yet (he plays about half his usual snaps)
+            lck = [k for k in ((an or {}).get("lineup", {}).get(team["abbr"]) or {}).get("keys", []) if k["n"] != pl["n"] and k["role"] != "OL"
+                   and not (k.get("new") and len(k.get("have") or []) < 2)]
             me = next((k for k in ((an or {}).get("lineup", {}).get(team["abbr"]) or {}).get("keys", []) if k["n"] == pl["n"]), None)
             REC_M = ("Rec yds", "Receptions", "Long rec", "Rush+rec yds")
             def touches(k, m):   # does this lineup change move this market for this player?
@@ -315,7 +320,11 @@ def prop_projections(props, games, an, season):
                 return w
             notes = []
             if me and me["k"] == "qb": notes.append(f'Starting at QB{" for " + ", ".join(me["outq"]) if me["outq"] else ""}; {me["db"]} dropbacks in the last two seasons')
-            if me and me["k"] == "back": notes.append(f'Back after missing {"weeks" if len(me["miss"]) > 1 else "week"} {", ".join(map(str, me["miss"]))}')
+            if me and me["k"] == "back" and me.get("new"):
+                ng = len(me.get("have") or [])
+                notes.append(f'New here: joined from {me["new"]} mid-season' + (f', {ng} game{"s" if ng > 1 else ""} with this team so far' if ng else ', first game with this team')
+                             + (f'; traded players usually see about {round(NEW_TEAM_SNAP[ng] * 100)}% of their usual snaps at this point, so we expect less' if ng < len(NEW_TEAM_SNAP) and pos in ("WR", "TE", "RB") else ''))
+            elif me and me["k"] == "back": notes.append(f'Back after missing {"weeks" if len(me["miss"]) > 1 else "week"} {", ".join(map(str, me["miss"]))}')
             for k in lck:
                 if not any(touches(k, pr["m"]) for pr in pl["props"]): continue
                 n = sum(1 for r in pl["log"] if hits(k, r))
@@ -325,7 +334,10 @@ def prop_projections(props, games, an, season):
                     notes.append(who + eff + (f'; {n} of his games came with other QBs, so they count less' if n else '')); continue
                 if n: notes.append(f'{k["n"]} {"is back" if k["k"] == "back" else "is out"}; {n} of his games this year came {"without" if k["k"] == "back" else "with"} him, so they count less')
             ramp = snap_ramp(pl["log"], season) if pos in ("WR", "TE", "RB") else None
-            if ramp: notes.append(f'On limited snaps lately ({round(ramp[1] * 100)}% the last 2 games vs his usual {round(ramp[2] * 100)}%); players in that spot get back about a quarter of it, so we expect ~{round(ramp[3] * 100)}%')
+            if me and me.get("new") and pos in ("WR", "TE", "RB") and len(me.get("have") or []) < len(NEW_TEAM_SNAP):
+                nf = NEW_TEAM_SNAP[len(me.get("have") or [])]
+                ramp = (min(nf, ramp[0]), *ramp[1:]) if ramp else (nf,)
+            if ramp and len(ramp) > 1: notes.append(f'On limited snaps lately ({round(ramp[1] * 100)}% the last 2 games vs his usual {round(ramp[2] * 100)}%); players in that spot get back about a quarter of it, so we expect ~{round(ramp[3] * 100)}%')
             if notes: pl["lc"] = notes
             def lc_vol(m):
                 v = 1.0

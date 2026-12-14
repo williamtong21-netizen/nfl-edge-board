@@ -4,7 +4,7 @@ team_analytics(season)  -> per-team offense/defense efficiency with 1-32 ranks, 
 player_usage(season)    -> per-player season usage/efficiency and per-week snap/target/carry lines, keyed by ESPN id
 """
 import csv, gzip, io, os, time
-from collections import defaultdict
+from collections import Counter, defaultdict
 from urllib.request import urlopen, Request
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
@@ -339,6 +339,9 @@ def lineup_changes(season, games, depth):
             if is_out and kind_pos != "QB" and len(have) >= max(1, len(weeks) / 2): kind = "out"
             elif not is_out and missed: kind = "back"
             else: continue
+            # "missed" weeks he spent playing for another team: a mid-season trade or signing, not an injury return
+            elsewhere = Counter(t for y, w, t, r in gl if y == season and t != team and w in missed)
+            moved_from = elsewhere.most_common(1)[0][0] if kind == "back" and sum(elsewhere.values()) >= max(1, len(missed) / 2) else None
             # his edge over the players who replace him, in expected points per game
             ref_weeks = missed if kind == "back" else sorted(have)
             def rate(num, den, mine):
@@ -367,7 +370,7 @@ def lineup_changes(season, games, depth):
             frac = len(missed) / len(weeks) if kind == "back" else len(have) / len(weeks)
             pts = round(edge * frac * (1 if kind == "back" else -1), 2)
             keys.append({"n": gl[-1][3]["player_display_name"], "nm": nm, "pos": pos, "role": kind_pos, "k": kind,
-                         "miss": missed if kind == "back" else [], "have": sorted(have), "ts": round(share("targets"), 3), "rs": round(share("carries"), 3), "pts": pts})
+                         "miss": missed if kind == "back" else [], "have": sorted(have), "new": moved_from, "ts": round(share("targets"), 3), "rs": round(share("carries"), 3), "pts": pts})
         # ---- quarterback: who actually starts (first healthy QB on the depth chart) vs the QBs behind the season numbers
         isout = lambda nm: bool(inj.get(nm) and any(x in (inj[nm].get("s") or "").lower() for x in OUT_WORDS))
         qbs = [q for q in dc.get("qbs", []) if q]
