@@ -3580,7 +3580,7 @@ function renderSims() {
       ${s.basis === 'lines' ? '<p class="simc-basis">Props aren\'t posted yet, so players run on their season usage. It re-sims once they post.</p>' : ''}
     </div>
     ${SIMSAFE.open.has(g.id) ? safeHtml(g) : ''}
-    <div class="card-foot"><button data-simopen="${g.id}">▶ Watch replay</button>${safeLegs(g).length >= 2 ? `<button data-simsafe="${g.id}" aria-expanded="${SIMSAFE.open.has(g.id)}">${SIMSAFE.open.has(g.id) ? 'Hide safe parlay' : 'Safe parlay'}</button>` : ''}<button data-go="${g.id}">Game details</button></div></article>`;
+    <div class="card-foot"><button data-simopen="${g.id}">▶ Watch replay</button>${safeLegs(g).length >= 2 ? `<button data-simsafe="${g.id}" aria-expanded="${SIMSAFE.open.has(g.id)}">${SIMSAFE.open.has(g.id) ? 'Hide likeliest parlay' : 'Likeliest parlay'}</button>` : ''}<button data-go="${g.id}">Game details</button></div></article>`;
   }).join('');
 }
 // "safe" same-game parlay: alt lines below the main line that BOTH our number and Kalshi put at 84%+ (enough Kalshi volume,
@@ -3714,7 +3714,7 @@ function renderSafeSlate() {
   const box = $('#safeBox'); if (!box) return;
   if (FFM || !S.slate) { box.innerHTML = ''; return; }
   const multi = SAFEP.multi || COL, r = SAFEP.res && !!SAFEP.res.multi === multi ? SAFEP.res : null, pc = p => Math.round(p * 100) + '%';
-  box.innerHTML = `<div class="sgp safeslate"><h3>Safe parlay at your price</h3>
+  box.innerHTML = `<div class="sgp safeslate"><h3>Likeliest parlay at your price</h3>
     <div class="row" style="gap:8px;align-items:center;flex-wrap:wrap">${COL ? '' : `<div class="seg safemode" role="group" aria-label="Pull legs from"><button data-safemode="0" aria-pressed="${!multi}">${NBA ? 'NBA only' : 'NFL only'}</button><button data-safemode="1" aria-pressed="${multi}">All sports</button></div>`}
       <button class="chip safetonight" data-safetonight aria-pressed="${!!SAFEP.tonight}">Tonight only</button></div>
     <div class="row" style="gap:8px;align-items:end">
@@ -3805,7 +3805,7 @@ function safeHtml(g) {
   if (!r) return '<div class="simsafe"><p class="note" style="margin:0">Not enough legs clear the bar in this game.</p></div>';
   SIMSAFE[g.id] = r;
   const pc = p => Math.round(p * 100) + '%';
-  return `<div class="simsafe"><h4>Safe parlay</h4>
+  return `<div class="simsafe"><h4>Likeliest parlay</h4>
     <ul>${r.legs.map(x => `<li><b>${esc(x.l.label)}</b><span>ours ${pc(x.ours)} · Kalshi ${pc(x.k)}</span></li>`).join('')}</ul>
     <div class="tot"><span>Hits <b>${pc(r.p)}</b> in the sim</span><span>Kalshi's prices: <b>${pc(r.pk)}</b></span><span>Fair odds <b>${fmtOdds(fairAm(r.p))}</b></span></div>
     <p class="note" style="margin:0 0 8px">Each leg is a lower line both we and Kalshi put at ${Math.round(SAFE_MIN * 100)}%+, combined with how they move together in the 2,000 sims (independent would be ${pc(r.ind)}). Safer, not free: about 1 in ${Math.max(2, Math.round(1 / (1 - r.p)))} still misses.</p>
@@ -4330,7 +4330,7 @@ function renderTD() {
     ${FIRST ? `<p class="note ftnote">First TD of the game: each player's share of all the touchdowns expected in the game. Tested on weeks 1-4 against Kalshi's first-TD prices: ours were slightly more accurate (51 first TDs, so still a small sample). Books rarely let you parlay these, so bet them one at a time and small: even the favorite usually hits less than 1 in 6.</p>` : ''}
     ${NOTD ? `<p class="note ftnote">No TD: bet a player <b>not</b> to score. These hit most of the time, so they make steady parlay legs, and they pair naturally with the game's under. Each one pays little (often -200 to -400), and the edge only exists when our chance beats Kalshi's No price. Our TD chances lean 75% on the market, so this is the market's read with a nudge from ours, not a proven edge.</p>` : ''}
     ${FIRST || NOTD ? '' : `<div class="tdb-quick"><span class="note">Quick build:</span>
-      <button class="btn small" data-tdquick="safe2">Safest 2</button><button class="btn small" data-tdquick="safe3">Safest 3</button>
+      <button class="btn small" data-tdquick="safe2">Likeliest 2</button><button class="btn small" data-tdquick="safe3">Likeliest 3</button>
       <button class="btn small" data-tdquick="spread">Top scorer, 4 games</button><button class="btn small" data-tdquick="value">Biggest gaps 3</button>
       ${nTd ? `<button class="btn small primary" data-tab-go="parlay" style="margin-left:auto">Open parlay (${nTd}) →</button>` : ''}</div>`}
     ${DUE ? `<p class="note duenote">Due = no touchdown in 2+ straight games this season but still getting 1.2+ red-zone looks a game. Ranked by how soft the opponent has been at giving up touchdowns to his position (this season and the last 3 games) and how much red-zone work he gets. A drought alone predicts nothing in our tests; it's the work plus the matchup that matters. Books know usage too, so compare the price with Kalshi's.</p>` : ''}
@@ -6200,7 +6200,7 @@ function renderProps() {
   const rank = PF.sort === 'money' ? (a, b) => usdOf(b) - usdOf(a) : PF.sort === 'move' ? (a, b) => b.move - a.move || b.score - a.score : PF.sort === 'due' ? (a, b) => dv(b) - dv(a) || b.score - a.score : (a, b) => b.score - a.score;
   if (byGame) rows.sort((a, b) => new Date(a.g.date) - new Date(b.g.date) || a.g.id.localeCompare(b.g.id) || rank(a, b));
   else { rows.sort(rank); if (PF.sort === 'money') rows.splice(0, rows.length, ...rows.filter(r => usdOf(r) > 0)); if (PF.sort === 'move') rows.splice(0, rows.length, ...rows.filter(r => r.move > 0)); if (PF.sort === 'due') rows.splice(0, rows.length, ...rows.filter(r => dv(r) > 0)); }
-  const leadNote = PF.pos === 'LEAD' ? `<p class="note leadnote">Lead players: each team's WR1, TE1 and RB1. This season their reception leans hit 64% (55%+), but receiving-yard leans only 41%: books price star yardage sharply.</p>` : '';
+  const leadNote = PF.pos === 'LEAD' ? `<p class="note leadnote">Lead players: each team's WR1, TE1 and RB1. ${['Receptions', 'Rec yds'].map(m => [m, S.slate?.report?.key?.[m]]).filter(([, r]) => r).map(([m, r]) => `Featured players' ${m === 'Rec yds' ? 'receiving-yard' : 'reception'} leans are ${r.w}-${r.l} this season against real prices.`).join(' ')}</p>` : '';
   if (!rows.length) { box.innerHTML = `${leadNote}<div class="empty"><b>No matching props</b>${PF.all ? 'Try another game, market or position.' : 'No strong leans here. Tap “All props” to see every line.'}</div>`; return; }
   // one short line per prop; the full breakdown (last 10, chart, alternate lines) is a tap away on the player's page
   const short = { bounce: 'Bounce-back', real: 'Hot, steady role', regress: 'Regression risk', role: 'Role shrank', td: 'TD due' };

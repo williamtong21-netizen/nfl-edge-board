@@ -207,7 +207,9 @@ MKT_PROP_W = 0.6  # yardage / reception props: weight on the market's chance (ou
 # Oct 27 2026, Kalshi weeks 1-7 (prop_backtest --rest): more market kept helping on rush+rec yds (Brier 0.2441 at 85% ->
 # 0.2436 at 95%, 55%+ leans 62-37 -> 61-34) and pass attempts (0.2477 at 60% -> 0.2461 at 90%), in both halves of the season.
 # Carries were already best at 85%; completions do better with more of our model, so they stay at 60%
-MKT_PROP_W_BY = {"Rush yds": 0.85, "Carries": 0.85, "Rush+rec yds": 0.95, "Pass yds": 0.95, "Pass+rush yds": 0.85, "Pass att": 0.9}
+# Dec 2026, weeks 7-15 regraded with blank box scores counted as 0: longest-reception leans went 357-367; the weight learned on
+# weeks 7-11 was all market, and it was more accurate on weeks 12-15 (log loss 0.6992 -> 0.6931), so we no longer lean on it
+MKT_PROP_W_BY = {"Long rec": 1.0, "Rush yds": 0.85, "Carries": 0.85, "Rush+rec yds": 0.95, "Pass yds": 0.95, "Pass+rush yds": 0.85, "Pass att": 0.9}
 # passing yards are right-skewed: a projection sitting on the book's line (our raw averaged 1.005x the line) came out ~45%
 # "over" in the lognormal, so every QB leaned under while 2025 overs hit 50.7% (2026: 55%). Scaling the raw number by 1.07
 # puts the model's average at 50.6% and improved its accuracy on the 2025 replay (0.2630 -> 0.2609)
@@ -470,8 +472,9 @@ def prop_projections(props, games, an, season):
                     pr["pModel"] = ours_l
                     # the market's own read at the main line (books' de-vigged prices, else Kalshi), so picks can require it to agree
                     mk = sorted(mkt_at(b["l"], b["o"], b["u"]) for b in pr.get("books", []) if b.get("l") == pr["l"] and b.get("o") and b.get("u"))
+                    real = bool(mk) or any(r.get("l") == pr["l"] and r.get("ya") and r.get("yb") for r in pr.get("alt") or [])
                     mk = mk[len(mk) // 2] if mk else mkt_at(pr["l"])
-                    if mk != 0.5: pr["pMkt"] = round(mk, 3)
-                    pr["pOver"] = blend_m(ours_l, mkt_at(pr["l"]))
+                    if real: pr["pMkt"] = round(mk, 3)
+                    pr["pOver"] = blend_m(ours_l, mk)
                     for b in pr.get("books", []): b["p"] = blend_m(chance(b["l"]), mkt_at(b["l"], b.get("o"), b.get("u")))   # each book's own line
                 pr["mx"] = round(mult, 2)

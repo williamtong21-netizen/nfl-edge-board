@@ -869,6 +869,9 @@ def main():
             for r in (rd["games"].get(gid) or {}).get("props", []):
                 if "mk" not in r and f'{r["id"]}|{r["m"]}|{r["l"]}' in px: r["mk"] = px[f'{r["id"]}|{r["m"]}|{r["l"]}']
         graded = grades.grade(games, sums, rd)
+        try:
+            grades.settle_blanks(rd, {(int(r["week"]), analytics.fix(r["team"]), analytics.norm(r["player"])): float(r["offense_snaps"] or 0) for r in analytics.rows(f"snap_counts/snap_counts_{season}.csv", 6 * 3600) if r.get("game_type") == "REG"}, analytics.norm)
+        except Exception as e: print("snap settle failed", e, file=sys.stderr)
         grades.freeze(games, props, rd)
         save(os.path.join(DATA, f"readings_{season}.json"), rd)
         try: past_lines(props, rd, season)   # each player's line in past games (not today's line), for "over / under his line then"

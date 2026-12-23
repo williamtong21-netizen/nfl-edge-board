@@ -34,8 +34,8 @@ def freeze(games, props, readings):
                 # can test later whether "the money says over" predicts anything beyond the price itself
                 kv = pr.get("kv") or {}
                 if kv: row["kv"] = {k: kv[k] for k in ("usd", "dusd", "ys", "dp") if kv.get(k) is not None}
-                # the market's own chance of the over at kickoff (left off when it sat at 50/50), so leans can be graded vs the price
-                mk = pr.get("pMkt") if pr["m"] == "Anytime TD" else pr.get("pMkt", 0.5)
+                # the market's own chance of the over at kickoff (left off when there was no price), so leans can be graded vs the price
+                mk = pr.get("pMkt")      # only a real price; no price means nothing to grade against
                 if mk is not None: row["mk"] = mk
                 rec["props"].append(row)
         readings["games"][g["id"]] = rec
@@ -54,6 +54,17 @@ def grade(games, summaries, readings):
             pr["a"] = None if s is None else sum(s.get(k) or 0 for k in STAT[pr["m"]])   # None: didn't play, the bet is void
         rec["res"] = {"h": float(g["home"]["score"]), "a": float(g["away"]["score"])}
         n += 1
+    return n
+
+
+def settle_blanks(readings, snaps, key):
+    """Box scores leave out players who were on the field but recorded nothing, so their props looked void. They really
+    finished with 0: a lost over, a won under, no touchdown. snaps: {(week, team, key(name)): offensive snaps}."""
+    n = 0
+    for rec in readings["games"].values():
+        if not rec.get("res"): continue
+        for pr in rec["props"]:
+            if pr.get("a", 0) is None and snaps.get((int(rec["w"]), pr["tm"], key(pr["n"])), 0) > 0: pr["a"] = 0; n += 1
     return n
 
 
@@ -126,7 +137,8 @@ def report(readings, results):
         if not res: continue
         graded += 1
         margin, pts = res["h"] - res["a"], res["h"] + res["a"]
-        key += [(pr["p"], pr.get("mk"), pr["a"] > pr["l"], (pr["m"], "Week " + str(rec["w"]))) for pr in key_rows(rec)
+        # older rows stored a made-up 0.5 when no price existed: leave those out of the vs-the-price record
+        key += [(pr["p"], pr.get("mk") if pr.get("mk") != 0.5 else None, pr["a"] > pr["l"], (pr["m"], "Week " + str(rec["w"]))) for pr in key_rows(rec)
                 if pr.get("a") is not None and pr["a"] != pr["l"]]
         for pr in rec["props"]:
             if pr.get("a") is None: continue
