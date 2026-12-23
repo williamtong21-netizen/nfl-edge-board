@@ -1596,7 +1596,7 @@ if (NBA || CBB) queueMicrotask(() => {
 });
 const CBB_NOTE = 'Info only: on 2025-26 games Kalshi\'s line was more accurate than ours (off by 7.8 pts on margins vs our 8.2); our 4+ point disagreements went 20-12 on sides and 29-23 on totals, too few games to trust yet.';   // college modes: our number shown as info, report card vs the closing line, no props   // FFM: Fantasy mode, built on the NFL data
 // each sport keeps its own parlay, bets and per-sport picks; app-wide prefs (theme, easy mode, your book) are shared
-const SHARED_KEYS = new Set(['edge-sport', 'edge-easy', 'edge-welcomed', 'edge-alerts-seen', 'edge-mybook', 'edge-state', 'edge-altbook',
+const SHARED_KEYS = new Set(['edge-sport', 'edge-home', 'edge-easy', 'edge-welcomed', 'edge-alerts-seen', 'edge-mybook', 'edge-state', 'edge-altbook',
   'edge-slp-user', 'edge-slp-uid', 'edge-slp-league', 'edge-lg-src', 'edge-yh-team', 'edge-ff-view', 'edge-ff-score']);   // your fantasy league follows you into Fantasy mode
 const skey = k => SPORT !== 'nfl' && !SHARED_KEYS.has(k) ? k + '-' + SPORT : k;
 const store = { get(k) { try { return localStorage.getItem(skey(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(skey(k), v); } catch {} } };
@@ -2090,6 +2090,7 @@ function renderLive() {
   $('#liveMode').innerHTML = S.localLive
     ? `<span><span class="livedot"></span>Real-time mode: updating from ESPN every 15 seconds${lv?.at ? ` · last ${new Date(lv.at).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit', second: '2-digit' })}` : ''}</span>`
     : `<span>${lv?.at ? `Updated ${ago(lv.at)} · refreshes about every 5 minutes during games` : 'Live scores appear here once games start.'}</span><span>For second-by-second updates, open the local version on your PC.</span>`;
+  if (S.localLive && !CFB && !CBB) $('#liveMode').insertAdjacentHTML('beforeend', `<a class="btn" href="live3d/?sport=${NBA ? 'nba' : 'nfl'}">Watch in 3D</a>`);
   if (!lv?.games?.length || !sl) { box.innerHTML = `<div class="empty"><b>No games right now</b>When a game kicks off you'll see the score, clock, win chances, every player prop moving toward its line, and how your bets are doing.</div>`; return; }
   const order = { in: 0, pre: 1, post: 2 };
   const list = lv.games.slice().sort((a, b) => order[a.state] - order[b.state] || new Date(a.date) - new Date(b.date));
@@ -2213,6 +2214,7 @@ async function loadLocalData() {
 }
 async function startLocal() {
   S.localLive = true;
+  document.head.append(Object.assign(document.createElement('script'), { type: 'module', src: 'live3d/home.js' }));   // the 3D campus home screen
   S.db = LocalDB;
   LocalDB.collection('bets').onSnapshot(q => { S.bets = q.docs.map(d => ({ id: d.id, ...d.data() })); renderBets(); renderLive(); });
   LocalDB.doc('settings/main').onSnapshot(snap => { S.settings = snap.exists ? snap.data() : {}; if (document.activeElement !== $('#unitSize')) $('#unitSize').value = S.settings.unitSize ?? ''; renderBets(); });
