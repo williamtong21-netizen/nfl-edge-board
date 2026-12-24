@@ -873,6 +873,10 @@ body.easy nav [data-tab="shop"],body.easy nav [data-tab="lineups"],body.easy nav
 .vpick .acts .sendrow{margin:0}
 .vgrid{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 2px 10px;margin:0 -2px;scrollbar-width:thin;overscroll-behavior-x:contain}
 .vgrid > .vpick{flex:0 0 min(290px,84%);scroll-snap-align:start}
+.favhead{display:flex;align-items:center;gap:12px;margin:0 0 12px}.favhead h2{margin:0;flex:1;min-width:0}.favhead h2 small{font-size:.6em;color:var(--muted)}#today .btn.small{min-height:44px}
+.favgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}.favgrid button{display:flex;align-items:center;gap:10px;min-height:52px;padding:8px 12px;border:1px solid var(--line);border-radius:14px;background:var(--surface2);color:var(--ink);font:700 15px/1.2 var(--f-body);text-align:left;cursor:pointer}.favgrid button[aria-pressed="true"]{border-color:var(--accent)}
+.todaycols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:14px;align-items:start}.todaycols section{border:1px solid var(--line);border-radius:18px;background:var(--surface);padding:14px 16px}.todaycols section+section{margin-top:0}.todaycols h3{margin:0 0 6px}.todaycols .note{margin:0 0 6px}
+.todayrow{padding:9px 0;border-top:1px solid var(--line)}.todayrow b{display:block}.todayrow b small{color:var(--muted);font-weight:500}.todayrow span{color:var(--muted);font-size:14.5px}.todayrow.res{display:flex;justify-content:space-between;gap:10px}.todayrow .rW{color:var(--good)}
 .sechead{display:flex;align-items:baseline;gap:10px;margin:18px 0 8px}.sechead h2{margin:0}.sechead small{color:var(--muted);font-size:12px}
 .vpick .acts .sendbook{padding:6px 12px;font-size:12.5px}
 .q1row{border-top:1px solid var(--line);padding:10px 0}.q1top{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.q1top small{color:var(--muted);margin-left:auto}
@@ -1023,6 +1027,7 @@ main>[id^="view-"]:not([hidden]){animation:edgein .22s ease-out}
   main{padding-bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
   .slipbtn{bottom:calc(86px + env(safe-area-inset-bottom,0px))!important}
 }
+nav [data-tab="today"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21C5 15.5 2 12 2 8a5.5 5.5 0 0110-3 5.5 5.5 0 0110 3c0 4-3 7.5-10 13z'/%3E%3C/svg%3E")}
 nav [data-tab="picks"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2l3 6.6 7.2.7-5.4 4.8 1.6 7.1L12 17.6 5.6 21.2l1.6-7.1L1.8 9.3 9 8.6z'/%3E%3C/svg%3E")}
 nav [data-tab="board"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M3 4h18v4H3zm0 6h18v4H3zm0 6h18v4H3z'/%3E%3C/svg%3E")}
 nav [data-tab="live"]{--ic:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2a10 10 0 100 20 10 10 0 000-20zm0 2a8 8 0 110 16 8 8 0 010-16z'/%3E%3C/svg%3E")}
@@ -1327,6 +1332,7 @@ body.simopen{overflow:hidden}
     <div class="hdr-btns"><button class="hdr-btn" id="fbBtn" aria-label="Send feedback" title="Something off? Tell us"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></button><button class="hdr-btn" id="helpBtn" aria-label="How the app works">?</button></div>
   </div>
   <nav role="tablist">
+    <button role="tab" id="tab-today" data-tab="today" aria-selected="false">Today</button>
     <button role="tab" id="tab-board" data-tab="board" aria-selected="true">Games</button>
     <button role="tab" id="tab-picks" data-tab="picks" aria-selected="false">Picks</button>
     <button role="tab" id="tab-live" data-tab="live" aria-selected="false">Live</button>
@@ -1352,6 +1358,8 @@ body.simopen{overflow:hidden}
 </div>
 
 <main>
+  <div id="view-today" hidden><div id="today"><div class="empty"><b>Loading your team</b></div></div></div>
+
   <div id="view-live" hidden>
     <div class="modebar" id="liveMode"></div>
     <div id="live"></div>
@@ -1946,8 +1954,11 @@ function spotGame() {
   return live[0] || sl.games.filter(x => x.state === 'pre').sort((a, b) => new Date(a.date) - new Date(b.date))[0] || null;
 }
 function renderSpot() {
-  const box = $('#spot'), g = spotGame();
-  if (!g) { box.innerHTML = ''; return; }
+  const g = spotGame();
+  $('#spot').innerHTML = g ? spotHtml(g) : '';
+  renderToday();   // same data, same moments
+}
+function spotHtml(g, soon = 'Up next') {
   const L = liveFor(g.id), isLive = L?.state === 'in' || g.state === 'in', A = g.away, H = g.home, o = g.odds;
   const side = (t, s) => `<div class="spot-team">${logo(t.abbr, 76)}<b>${esc(nick(t))}</b><small>${esc(t.rec)}${s ? ' · ' + s : ''}</small>${styleTag(t.abbr)}</div>`;
   const mid = isLive
@@ -1957,8 +1968,8 @@ function renderSpot() {
   const wpLabel = isLive && L?.wp != null ? 'Live win chance' : 'Win chance (betting market)';
   const fav = o?.hs != null ? (o.hs < 0 ? `${nick(H)} by ${-o.hs}` : o.hs > 0 ? `${nick(A)} by ${o.hs}` : 'Pick ’em') : null;
   const top = g.flags.slice().sort((a, b) => b.w - a.w).slice(0, 3);
-  box.innerHTML = `<div class="spot" style="--ta:${teamColor(A)};--th:${teamColor(H)}">
-      <div class="spot-top"><span class="${isLive ? 'live' : ''}">${isLive ? '<span class="livedot"></span>Live now' : 'Up next'}</span><span>${esc(g.venue || '')}${g.indoor ? ' · Indoors' : g.wx ? ` · ${Math.round(g.wx.temp)}°F, wind ${Math.round(g.wx.wind)} mph` : ''}</span></div>
+  return `<div class="spot" style="--ta:${teamColor(A)};--th:${teamColor(H)}">
+      <div class="spot-top"><span class="${isLive ? 'live' : ''}">${isLive ? '<span class="livedot"></span>Live now' : soon}</span><span>${esc(g.venue || '')}${g.indoor ? ' · Indoors' : g.wx ? ` · ${Math.round(g.wx.temp)}°F, wind ${Math.round(g.wx.wind)} mph` : ''}</span></div>
       <div class="spot-main">${side(A, 'away')}${mid}${side(H, 'home')}</div>
       ${o ? `<div class="pills">${fav ? `<span class="pill"><i>Favorite</i>${esc(fav)}</span>` : ''}${o.t != null ? `<span class="pill"><i>Total</i>${o.t} pts</span>` : ''}${o.hImp != null ? `<span class="pill"><i>Expected score</i>${esc(A.abbr)} ${Math.round(o.aImp)} · ${esc(H.abbr)} ${Math.round(o.hImp)}</span>` : ''}${COL && g.ours ? `<span class="pill" title="Info only: matched Vegas in 2023–25 tests but didn't beat it"><i>Our number</i>${Math.abs(g.ours.m) < 0.5 ? 'Pick ’em' : `${esc((g.ours.m >= 0 ? H : A).abbr)} by ${(Math.round(Math.abs(g.ours.m) * 2) / 2).toFixed(1)}`} · ${(Math.round(g.ours.t * 2) / 2).toFixed(1)}</span>` : ''}</div>` : ''}
       ${wp != null ? `<div class="wplab"><span>${esc(A.abbr)} ${Math.round((1 - wp) * 100)}%</span><span>${wpLabel}</span><span>${esc(H.abbr)} ${Math.round(wp * 100)}%</span></div>
@@ -1972,6 +1983,56 @@ function renderSpot() {
         ${S.props?.[g.id]?.length ? `<button class="btn" data-props-go="${g.id}">Player props</button>` : ''}
       </div></div>`;
 }
+// ------------------------------------------------------------ Today: one screen for your favorite team
+const TODAY = { pick: false };
+function favTeam() { const [abbr, name] = (store.get('edge-fav') || '').split('|'); return abbr ? { abbr, name: name || abbr } : null; }
+// newest finals first; stops at the first past game with no final score, so a gap never passes for a streak
+function lastFive(abbr, rows, now) {
+  const out = [];
+  for (const r of rows.filter(r => (r.h === abbr || r.a === abbr) && (r.st === 'post' || new Date(r.d) < now - 6 * 3600e3)).sort((x, y) => new Date(y.d) - new Date(x.d))) {
+    if (r.st !== 'post' || r.hs == null || r.as == null || out.length === 5) break;
+    const home = r.h === abbr, us = +(home ? r.hs : r.as), them = +(home ? r.as : r.hs);
+    out.push({ d: r.d, home, opp: home ? r.a : r.h, us, them, res: us > them ? 'W' : us < them ? 'L' : 'T' });
+  }
+  return out;
+}
+function todayPlayers(g, team, side) {   // our projection for the team's main players, in plain words
+  const num = (pl, m) => { const v = pl.props.find(x => x.m === m)?.proj; return v == null ? null : Math.round(v); };
+  const say = (pl, list) => list.map(([m, u]) => [num(pl, m), u]).filter(([v]) => v != null).map(([v, u]) => `${v} ${u}`).join(', ');
+  const pls = (S.props?.[g.id] || []).filter(pl => pl.side === side && !ruledOut(g, pl, team));
+  if (NBA) return pls.filter(pl => num(pl, 'Points') != null).sort((a, b) => num(b, 'Points') - num(a, 'Points')).slice(0, 5).map(pl => ({ pl, t: say(pl, [['Points', 'points'], ['Rebounds', 'rebounds'], ['Assists', 'assists']]) }));
+  const qb = pls.filter(pl => pl.p === 'QB' && num(pl, 'Pass yds') != null).sort((a, b) => num(b, 'Pass yds') - num(a, 'Pass yds')).slice(0, 1);
+  return [...qb, ...pls.filter(pl => leadRole(g.id, pl))].map(pl => { const td = pl.props.find(x => x.m === 'Anytime TD')?.pOver;
+    return { pl, t: say(pl, pl.p === 'QB' ? [['Pass yds', 'passing yards'], ['Rush yds', 'rushing yards']] : pl.p === 'RB' ? [['Rush yds', 'rushing yards'], ['Receptions', 'catches']] : [['Receptions', 'catches'], ['Rec yds', 'receiving yards']]), td }; }).filter(x => x.t);
+}
+function renderToday() {
+  const box = $('#today'), gs = S.slate?.games; if (!box || !gs) return;
+  const f = favTeam();
+  if (!f || TODAY.pick) {
+    const T = {}; for (const g of gs) for (const t of [g.home, g.away]) T[t.abbr] = t;
+    box.innerHTML = `<div class="sechead"><h2>Pick your team</h2>${f ? '<button class="btn small" data-favcancel>Cancel</button>' : ''}</div>
+      ${COL ? '<p class="note">Only teams with a game coming up are listed.</p>' : ''}
+      <div class="favgrid">${Object.values(T).sort((a, b) => (COL ? a.full || nick(a) : nick(a)).localeCompare(COL ? b.full || nick(b) : nick(b))).map(t => `<button data-fav="${esc(t.abbr)}|${esc(nick(t))}" aria-pressed="${t.abbr === f?.abbr}">${logo(t.abbr, 34)}<span>${esc(COL ? t.full || nick(t) : nick(t))}</span></button>`).join('')}</div>`;
+    return;
+  }
+  const mine = gs.filter(g => g.home.abbr === f.abbr || g.away.abbr === f.abbr).map(g => ({ g, st: liveFor(g.id)?.state || g.state })).sort((a, b) => new Date(a.g.date) - new Date(b.g.date));
+  const g = (mine.find(x => x.st === 'in') || mine.find(x => x.st === 'pre'))?.g, side = g?.home.abbr === f.abbr ? 'home' : 'away', team = g?.[side] || mine[0]?.g[mine[0].g.home.abbr === f.abbr ? 'home' : 'away'];
+  const fresh = {}; for (const { g: x, st } of mine) if (st === 'post') { const L = liveFor(x.id); fresh[x.id] = { d: x.date, h: x.home.abbr, a: x.away.abbr, st, hs: L?.home.score ?? x.home.score, as: L?.away.score ?? x.away.score }; }
+  const last = lastFive(f.abbr, Object.values({ ...S.results?.games, ...fresh }), Date.now()), who = g ? todayPlayers(g, team, side) : [], hurt = [...(team?.inj || [])].sort((a, b) => !!b.r - !!a.r);
+  box.innerHTML = `<div class="favhead">${logo(f.abbr, 44)}<h2>${esc(team ? nick(team) : f.name)}${team?.rec ? ` <small>${esc(team.rec)}</small>` : ''}</h2><button class="btn small" data-favpick>Change team</button></div>
+    ${g ? spotHtml(g, 'Your next game') : `<div class="empty"><b>No game coming up</b>The next one shows here once it's on the schedule we load.</div>`}
+    <div class="todaycols">
+      ${who.length ? `<section><h3>Players to watch</h3><p class="note">What we expect from them. A guess, not a promise.</p>${who.map(({ pl, t, td }) => `<div class="todayrow"><b>${esc(pl.n)} <small>${esc(pl.p || '')}</small></b><span>${esc(t)}${td != null ? ` · ${Math.round(td * 100)}% to score a touchdown` : ''}</span></div>`).join('')}</section>` : ''}
+      ${hurt.length ? `<section><h3>Who's hurt</h3>${hurt.slice(0, 8).map(p => `<div class="todayrow"><b>${esc(p.n)} <small>${esc(p.p || '')}</small></b><span>${esc(p.s)}${p.t ? ` · ${esc(p.t)}` : ''}${p.r ? ` · ${esc(p.r)}` : ''}</span></div>`).join('')}${hurt.length > 8 ? `<p class="note">And ${hurt.length - 8} more.</p>` : ''}</section>` : ''}
+      ${last.length ? `<section><h3>${last.length > 1 ? `Last ${last.length} games` : 'Last game'}</h3>${last.map(r => `<div class="todayrow res"><b class="r${r.res}">${{ W: 'Won', L: 'Lost', T: 'Tied' }[r.res]} ${r.us}–${r.them}</b><span>${r.home ? 'vs' : 'at'} ${esc(r.opp)} · ${new Date(r.d).toLocaleDateString([], { month: 'short', day: 'numeric' })}</span></div>`).join('')}</section>` : ''}
+    </div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-fav],[data-favpick],[data-favcancel]'); if (!b) return;
+  if (b.dataset.fav) store.set('edge-fav', b.dataset.fav);
+  TODAY.pick = 'favpick' in b.dataset; renderToday(); window.scrollTo(0, 0);
+  $(TODAY.pick ? '#today [data-fav]' : '#today [data-favpick]')?.focus({ preventScroll: true });
+});
 setInterval(() => { for (const el of document.querySelectorAll('[data-cd]')) el.textContent = countdown(el.dataset.cd); }, 30000);
 
 // A one-line plain-English read for each game card.
@@ -7011,9 +7072,9 @@ queueMicrotask(() => {
 function renderAll() { normProps(); navTidy(); renderSync(); renderBoard(); renderMoves(); renderMoney(); renderSims(); renderPicks(); renderTraps(); renderAltPicks(); renderParlay(); renderTD(); renderSGP(); renderPlayers(); renderLive(); renderLineups(); renderProps(); renderFantasy(); renderTeams(); renderShop(); renderBets(); loadSharedSlip(); }
 
 // ------------------------------------------------------------ tab bar tidy-up (phones): main tabs + More
-const NAV_MAIN = ['board', 'picks', 'live', 'money', 'props', 'tds', 'parlay'];   // phone bar; everything else is under More (Sims also opens from each game card)
+const NAV_MAIN = ['today', 'board', 'picks', 'live', 'money', 'props', 'tds', 'parlay'];   // phone bar; everything else is under More (Sims also opens from each game card)
 function navOff() {   // tabs this mode doesn't have (CSS hides them on desktop; the phone bar needs it spelled out)
-  const off = new Set(COL ? ['props', 'tds', 'sims', 'lineups', 'players', 'teams', 'fantasy'] : NBA ? ['tds', 'sims', 'lineups', 'players', 'teams'] : SPORT === 'nfl' ? ['fantasy'] : FFM ? ['money'] : []);
+  const off = new Set(COL ? ['props', 'tds', 'sims', 'lineups', 'players', 'teams', 'fantasy'] : NBA ? ['tds', 'sims', 'lineups', 'players', 'teams'] : SPORT === 'nfl' ? ['fantasy'] : FFM ? ['money', 'today'] : []);
   if (document.body.classList.contains('easy')) ['shop', 'lineups', 'players', 'teams'].forEach(t => off.add(t));
   return off;
 }
@@ -7052,7 +7113,7 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#moreS
 function setTab(t) {
   if ($('#slipDrawer')?.classList.contains('on')) slipDrawer(false);
   for (const b of document.querySelectorAll('nav button')) b.setAttribute('aria-selected', b.dataset.tab === t);
-  for (const v of ['live', 'picks', 'board', 'sims', 'lineups', 'props', 'fantasy', 'players', 'teams', 'shop', 'moves', 'money', 'tds', 'parlay', 'bets']) $('#view-' + v).hidden = v !== t;
+  for (const v of ['today', 'live', 'picks', 'board', 'sims', 'lineups', 'props', 'fantasy', 'players', 'teams', 'shop', 'moves', 'money', 'tds', 'parlay', 'bets']) $('#view-' + v).hidden = v !== t;
   store.set('edge-tab', t);
   if (t === 'fantasy') lgBoot();
   if (t === 'tds') renderTD();   // props may have loaded since it last drew
