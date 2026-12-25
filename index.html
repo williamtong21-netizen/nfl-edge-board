@@ -4757,10 +4757,10 @@ document.addEventListener('input', e => { if (e.target.id === 'mbLine') mbChips(
 const SLIP_STATS = { 'passing yards': 'Pass yds', 'passing yds': 'Pass yds', 'pass yards': 'Pass yds', 'rushing yards': 'Rush yds', 'rushing yds': 'Rush yds', 'rush yards': 'Rush yds', 'receiving yards': 'Rec yds', 'receiving yds': 'Rec yds', 'rec yards': 'Rec yds',
   'receptions': 'Receptions', 'passing touchdowns': 'Pass TD', 'passing tds': 'Pass TD', 'completions': 'Completions', 'pass completions': 'Completions', 'passing completions': 'Completions', 'rushing attempts': 'Carries', 'rush attempts': 'Carries', 'carries': 'Carries',
   'passing attempts': 'Pass att', 'pass attempts': 'Pass att', 'interceptions': 'INT', 'interceptions thrown': 'INT', 'longest reception': 'Long rec', 'rushing receiving yards': 'Rush+rec yds', 'rushing receiving yds': 'Rush+rec yds', 'rush rec yards': 'Rush+rec yds', 'rush rec yds': 'Rush+rec yds',
-  'passing rushing yards': 'Pass+rush yds', 'passing rushing yds': 'Pass+rush yds', 'pass rush yards': 'Pass+rush yds', 'anytime td': 'Anytime TD', 'anytime td scorer': 'Anytime TD', 'anytime touchdown': 'Anytime TD', 'anytime touchdown scorer': 'Anytime TD', 'to score a touchdown': 'Anytime TD',
+  'passing rushing yards': 'Pass+rush yds', 'passing rushing yds': 'Pass+rush yds', 'pass rush yards': 'Pass+rush yds', 'anytime td': 'Anytime TD', 'anytime td scorer': 'Anytime TD', 'anytime touchdown': 'Anytime TD', 'anytime touchdown scorer': 'Anytime TD', 'to score a touchdown': 'Anytime TD', 'any time touchdown scorer': 'Anytime TD', 'any time td scorer': 'Anytime TD', 'any time touchdown': 'Anytime TD',
   'points': 'Points', 'rebounds': 'Rebounds', 'assists': 'Assists', 'threes': 'Threes', 'made threes': 'Threes', 'threes made': 'Threes', 'pointers made': 'Threes', 'three pointers made': 'Threes', 'three pointers': 'Threes',
   // real bets the live box can't grade: imported as "you mark it" legs, never guessed as something else
-  'kicking points': '', 'first td scorer': '', 'first touchdown scorer': '', 'last touchdown scorer': '', 'rushing touchdowns': '', 'receiving touchdowns': '', 'longest rush': '', 'longest completion': '', 'tackles': '', 'field goals made': '',
+  'kicking points': '', 'first td scorer': '', 'first touchdown scorer': '', 'last touchdown scorer': '', 'to score touchdowns': '', 'rushing touchdowns': '', 'receiving touchdowns': '', 'longest rush': '', 'longest completion': '', 'tackles': '', 'field goals made': '',
   'points rebounds assists': '', 'points rebounds': '', 'points assists': '', 'rebounds assists': '', 'steals': '', 'blocks': '', 'double double': '', 'triple double': '', 'pts reb ast': '' };
 const SLIP_ABBR = { LA: 'LAR', WAS: 'WSH', JAC: 'JAX', ARZ: 'ARI', SAS: 'SA', GSW: 'GS', NYK: 'NY', NOP: 'NO', UTA: 'UTAH' };
 const SLIP_PART = /\b(drive ?\d|(1st|first|2nd|second|3rd|third|4th|fourth) (drive|quarter|half|qtr)|[1-4]q|q[1-4]|[12]h)\b/i;
@@ -4841,7 +4841,14 @@ function parseSlip(text, games, pool, stats) {
     const pay = pair && usd(pair[0]) ? usd(pair[1]) / usd(pair[0]) : 0, dec = pay > 1 && pay < 2000 ? pay : mult ? +mult[1] : am ? (+am[1] > 0 ? 1 + am[1] / 100 : 1 - 100 / am[1]) : null;
     const said = all.match(START), says = said ? +(said[1] || said[0].match(/\d+/)?.[0]) || null : null;
     return { legs: out, old: old || null, chk: !!(mult && pay && Math.abs(pay / +mult[1] - 1) > 0.05), stake: (pair ? usd(pair[0]) : one ? usd(one[0]) : 0) || null, odds: dec > 1.001 ? Math.round(dec >= 2 ? (dec - 1) * 100 : -100 / (dec - 1)) : null, says };
-  }).filter(t => t.legs.length);
+  });
+}
+// the picture is read twice when the first try comes up short: grey, then with coloured text kept bright (FanDuel's blue names vanish in grey, its header vanishes in the other)
+const slipDone = r => r.some(t => t.legs.length) && r.every(t => t.legs.length ? !t.says || t.says === t.legs.length : !t.says);
+function mergeReads(a, b) {
+  const n = r => r.reduce((s, t) => s + t.legs.length, 0), [best, other] = n(b) > n(a) ? [b, a] : [a, b], out = best.filter(t => t.legs.length), info = other.filter(t => t.says || t.odds);
+  if (out.length === 1 && info.length === 1) for (const k of ['says', 'odds', 'stake']) out[0][k] ??= info[0][k];
+  return out;
 }
 // </slip-read>
 function slipPool() {   // everyone who could be on a slip: players with props, on a depth chart, or already in a box score
@@ -4863,14 +4870,17 @@ function slipWorker(say) {
     return w;
   })().catch(e => { slipReader = null; throw e; });
 }
-async function slipImage(file) {   // bigger, grey, dark text on white: what the reader is best at
+async function slipImage(file, colour) {   // bigger, grey, dark text on white: what the reader is best at
   const im = await createImageBitmap(file), k = im.width < 1200 ? Math.min(3, 2400 / im.width) : Math.min(1.5, 3000 / im.width), c = document.createElement('canvas');
   c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
   const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height);
   const d = x.getImageData(0, 0, c.width, c.height), a = d.data; let sum = 0;
-  for (let i = 0; i < a.length; i += 4) sum += a[i] = a[i] * .299 + a[i + 1] * .587 + a[i + 2] * .114;
+  for (let i = 0; i < a.length; i += 4) sum += a[i] * .299 + a[i + 1] * .587 + a[i + 2] * .114;
   const flip = sum / (a.length / 4) < 128;
-  for (let i = 0; i < a.length; i += 4) a[i] = a[i + 1] = a[i + 2] = flip ? 255 - a[i] : a[i];
+  for (let i = 0; i < a.length; i += 4) {
+    const v = !colour ? a[i] * .299 + a[i + 1] * .587 + a[i + 2] * .114 : flip ? Math.max(a[i], a[i + 1], a[i + 2]) : Math.min(a[i], a[i + 1], a[i + 2]);
+    a[i] = a[i + 1] = a[i + 2] = flip ? 255 - v : v;
+  }
   x.putImageData(d, 0, 0); return c;
 }
 const BI = { tickets: [] }, biStats = () => MB_STATS().concat(NBA || CBB ? [] : ['Pass att']);
@@ -4889,9 +4899,9 @@ async function biRead(files) {
     for (const [i, f] of files.entries()) {
       const n = files.length > 1 ? ` ${i + 1} of ${files.length}` : '', w = await slipWorker(p => { if (d.open) BI.say?.(p); });
       BI.say = p => say(`Reading screenshot${n}… ${p}%`); BI.say(0);
-      const { text: t, confidence } = (await w.recognize(await slipImage(f))).data; text += t + '\n';
-      const got = parseSlip(t, S.slate?.games || [], slipPool(), biStats());
-      if (confidence < 70) for (const k of got) { k.chk = true; for (const l of k.legs) l.chk = true; }   // clean phone screenshots score 77+, small or blurry ones 40-67
+      const read = async colour => { const { text: t, confidence } = (await w.recognize(await slipImage(f, colour))).data; text += t + '\n'; return { sure: confidence, r: parseSlip(t, S.slate?.games || [], slipPool(), biStats()) }; };
+      const one = await read(false), two = slipDone(one.r) ? null : await read(true), got = mergeReads(one.r, two?.r || []);
+      if (Math.min(one.sure, two?.sure ?? 100) < 70) for (const k of got) { k.chk = true; for (const l of k.legs) l.chk = true; }   // clean phone screenshots score 77+, small or blurry ones 40-67
       BI.tickets.push(...got);
     }
     BI.text = text; if (d.open) biRender();
