@@ -362,6 +362,11 @@ details.nerd .usage{border-bottom:0}
 .situ .rz{background:var(--bad-soft);color:var(--bad)}
 .track{padding:10px 16px;border-top:1px solid var(--line)}
 .track h3{margin-bottom:8px}
+.lbox{padding:4px 16px 14px}.lbox h4{margin:12px 0 4px;font:600 12px var(--f-body);color:var(--muted)}
+.lbox table{width:100%;font-size:12.5px;border-collapse:collapse;white-space:nowrap}.lbox th,.lbox td{padding:4px 8px;text-align:right;font-variant-numeric:tabular-nums;border-top:1px solid var(--line)}
+.lbox th{font-weight:600;color:var(--muted);border-top:0}.lbox th:first-child,.lbox td:first-child{text-align:left;position:sticky;left:0;background:var(--surface)}.lbox tr.tot td{font-weight:600}
+.lplays{max-height:420px;overflow-y:auto;overscroll-behavior:contain}.lplay{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:8px;padding:6px 0;border-top:1px solid var(--line);font-size:13px}
+.lplay small{color:var(--muted);font-variant-numeric:tabular-nums}.lplay.sc{font-weight:600}
 .trow{display:grid;grid-template-columns:minmax(0,1fr) 92px;gap:2px 10px;align-items:center;padding:6px 0}
 .trow+.trow{border-top:1px dashed var(--line)}
 .trow .who{font-size:13px;min-width:0}
@@ -2144,6 +2149,62 @@ function trackRow(pl, pr, L) {
     ${td ? '' : `<div class="prog"><i class="${cls}" style="width:${Math.min(100, r.v / max * 100)}%"></i><span class="pace" style="left:${pr.l / max * 100}%"></span></div>`}</div>`;
 }
 
+// <live-feed> full box score + play-by-play from an ESPN game summary (test/live_feed_test.js runs this block)
+const BOX_CATS = { passing: 'Passing', rushing: 'Rushing', receiving: 'Receiving', fumbles: 'Fumbles', defensive: 'Defense', interceptions: 'Interceptions', kickReturns: 'Kick returns', puntReturns: 'Punt returns', kicking: 'Kicking', punting: 'Punting' };
+const TEAM_ROWS = ['totalYards', 'netPassingYards', 'rushingYards', 'firstDowns', 'thirdDownEff', 'redZoneAttempts', 'turnovers', 'totalPenaltiesYards', 'possessionTime',
+  'fieldGoalsMade-fieldGoalsAttempted', 'threePointFieldGoalsMade-threePointFieldGoalsAttempted', 'freeThrowsMade-freeThrowsAttempted', 'totalRebounds', 'assists', 'pointsInPaint', 'largestLead'];
+function parseBox(sum) {
+  const teams = (sum?.boxscore?.players || []).map(t => ({ abbr: t.team.abbreviation, cats: (t.statistics || []).map(c => ({ name: BOX_CATS[c.name] || '', labels: c.labels || [],
+    rows: (c.athletes || []).filter(a => a.stats?.length && !a.didNotPlay).map(a => [a.athlete.displayName, a.stats]), tot: c.totals || [] })).filter(c => c.rows.length) }));
+  const tm = sum?.boxscore?.teams || [], stat = (t, k) => t.statistics?.find(x => x.name === k);
+  const cmp = tm.length === 2 ? TEAM_ROWS.map(k => [stat(tm[0], k), stat(tm[1], k)]).filter(([a, b]) => a && b).map(([a, b]) => [a.label, a.displayValue, b.displayValue]) : [];
+  return { teams, vs: tm.map(t => t.team.abbreviation), cmp };
+}
+// newest first: [{ h: drive or period heading, plays: [{ t: clock, x: text, s: score, sc: scoring play }] }]
+function parsePlays(sum, abbrById) {
+  const per = p => p.period?.displayValue || (p.period?.number > 4 ? 'OT' : 'Q' + p.period?.number);
+  const row = p => ({ t: p.clock?.displayValue || '', x: [p.start?.shortDownDistanceText, p.text].filter(Boolean).join(' · '), s: p.awayScore != null ? p.awayScore + '–' + p.homeScore : '', sc: !!p.scoringPlay });
+  const out = [], drives = [...(sum?.drives?.previous || [])], cur = sum?.drives?.current;
+  if (cur) { const i = drives.findIndex(d => d.id === cur.id); if (i < 0) drives.push(cur); else drives[i] = cur; }   // ESPN lists the current drive in both places
+  for (const d of drives) { const ps = (d.plays || []).filter(p => p.text); if (ps.length) out.push({ h: [[...new Set([per(ps[0]), per(ps[ps.length - 1])])].join('–'), d.team?.abbreviation, d.displayResult, d.description].filter(Boolean).join(' · '), plays: ps.map(row).reverse() }); }
+  if (!out.length) for (const p of sum?.plays || []) {
+    if (!p.text) continue;
+    const h = per(p), r = row(p), tm = abbrById[p.team?.id]; if (tm) r.x = tm + ' · ' + r.x;
+    if (out[out.length - 1]?.h !== h) out.push({ h, plays: [] });
+    out[out.length - 1].plays.unshift(r);
+  }
+  return out.reverse();
+}
+// </live-feed>
+const liveOpen = new Map();   // which sections you opened or closed; the tab redraws every 15 seconds
+function boxHtml(L) {
+  const B = L.box, table = (head, rows) => `<div class="scroll"><table><thead><tr>${head.map(h => `<th scope="col">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows}</tbody></table></div>`;
+  const tr = (cells, c = '') => `<tr${c}>${cells.map(x => `<td>${esc(x)}</td>`).join('')}</tr>`;
+  return (B.cmp.length ? `<h4>Team stats</h4>${table(['', ...B.vs], B.cmp.map(r => tr(r)).join(''))}` : '')
+    + B.teams.map(t => t.cats.map(c => `<h4>${esc([t.abbr, c.name].filter(Boolean).join(' · '))}</h4>${table(['Player', ...c.labels], c.rows.map(([n, st]) => tr([n, ...st])).join('') + (c.tot.length ? tr(['Team', ...c.tot], ' class="tot"') : ''))}`).join('')).join('');
+}
+const playsHtml = L => L.feed.map(d => `<h4>${esc(d.h)}</h4>${d.plays.map(p => `<div class="lplay${p.sc ? ' sc' : ''}"><small>${esc(p.t)}</small><span>${esc(p.x)}</span><small>${esc(p.s)}</small></div>`).join('')}`).join('');
+const LIVE_SECT = { box: boxHtml, plays: playsHtml };
+// a section's contents are only built while it is open: a full Sunday is thousands of rows
+function liveSect(L, k, title, cls) {
+  const key = k + ':' + L.id, open = liveOpen.get(key);
+  return `<details class="nerd" data-lk="${esc(key)}"${open ? ' open' : ''}><summary>${title}</summary><div class="lbox${cls}">${open ? LIVE_SECT[k](L) : ''}</div></details>`;
+}
+$('#live').addEventListener('toggle', e => {
+  const d = e.target, key = d.dataset?.lk; if (!key) return;
+  liveOpen.set(key, d.open);
+  const [k, id] = key.split(':'), body = d.querySelector('.lbox'), L = liveFor(id);
+  if (d.open && body && !body.innerHTML && L && LIVE_SECT[k]) body.innerHTML = LIVE_SECT[k](L);
+}, true);   // toggle doesn't bubble
+// keep sideways table scroll, place in the play list and keyboard focus through a redraw
+function keepLivePlace(box, draw) {
+  const spots = () => [...box.querySelectorAll('details[data-lk]')].flatMap(d => [...d.querySelectorAll('.scroll, .lplays')].map((el, i) => [d.dataset.lk + '|' + i, el]));
+  const old = new Map(spots().map(([k, el]) => [k, [el.scrollLeft, el.scrollTop, el.scrollHeight]])), foc = document.activeElement?.closest?.('#live details[data-lk]')?.dataset.lk;
+  draw();
+  for (const [k, el] of spots()) { const o = old.get(k); if (!o) continue; el.scrollLeft = o[0]; if (o[1]) el.scrollTop = o[1] + el.scrollHeight - o[2]; }   // new plays land on top
+  if (foc) box.querySelector(`details[data-lk="${foc}"] summary`)?.focus({ preventScroll: true });
+}
+
 function renderLive() {
   const box = $('#live'), lv = S.live, sl = S.slate;
   const anyLive = !!lv?.games?.some(x => x.state === 'in');
@@ -2155,7 +2216,7 @@ function renderLive() {
   if (!lv?.games?.length || !sl) { box.innerHTML = `<div class="empty"><b>No games right now</b>When a game kicks off you'll see the score, clock, win chances, every player prop moving toward its line, and how your bets are doing.</div>`; return; }
   const order = { in: 0, pre: 1, post: 2 };
   const list = lv.games.slice().sort((a, b) => order[a.state] - order[b.state] || new Date(a.date) - new Date(b.date));
-  box.innerHTML = `<div class="live-grid">${list.map(L => {
+  keepLivePlace(box, () => { box.innerHTML = `<div class="live-grid">${list.map(L => {
     const g = sl.games.find(x => x.id === L.id), A = g?.away || L.away, H = g?.home || L.home, on = L.state === 'in';
     const team = (t, sc, right) => `<div class="lteam${right ? ' r' : ''}">${logo(t.abbr, 44)}<div><b>${esc(sc ?? '0')}</b><small>${L.poss === t.abbr && on ? '<span class="ball"></span>' : ''}${esc(t.name || t.abbr)}</small></div></div>`;
     const mid = on ? `<div class="lmid"><span class="clock">${esc(L.clock)}</span><span class="live">Q${L.period > 4 ? 'OT' : L.period}</span></div>`
@@ -2168,9 +2229,9 @@ function renderLive() {
     const betsHtml = myBets.length ? `<div class="track"><h3>Your bets</h3>${myBets.map(({ b, r }) => `<div class="trow"><div class="who"><b>${esc(pickText(b))}</b><small>${esc(b.units)}u at ${fmtOdds(+b.odds)}</small></div><div class="val ${r ? (r.good ? 'st-hit' : 'st-miss') : ''}" style="font-size:12.5px">${r ? esc(r.text) : 'Waiting'}</div></div>`).join('')}</div>` : '';
     const pls = (S.props?.[L.id] || []).flatMap(pl => pl.props.filter(pr => pr.m !== 'Anytime TD' || L.state !== 'pre').map(pr => ({ pl, pr, r: propLive(L, pl, pr) }))).filter(x => x.r);
     pls.sort((a, b) => (a.r.hit - b.r.hit) || (b.r.v / b.pr.l) - (a.r.v / a.pr.l));
-    const props = L.state !== 'pre' && pls.length ? `<details class="nerd" ${on ? 'open' : ''}><summary>Player props (${pls.length})</summary><div class="track" style="border-top:0">${pls.map(x => trackRow(x.pl, x.pr, L)).join('')}</div></details>` : '';
-    return `<article class="lcard${on ? ' on' : ''}"><div class="lscore">${team(A, L.away.score, false)}${mid}${team(H, L.home.score, true)}</div>${situ}${wp}${last}${betsHtml}${props}</article>`;
-  }).join('')}</div>`;
+    const props = L.state !== 'pre' && pls.length ? `<details class="nerd" data-lk="props:${esc(L.id)}" ${liveOpen.get('props:' + L.id) ?? on ? 'open' : ''}><summary>Player props (${pls.length})</summary><div class="track" style="border-top:0">${pls.map(x => trackRow(x.pl, x.pr, L)).join('')}</div></details>` : '';
+    return `<article class="lcard${on ? ' on' : ''}"><div class="lscore">${team(A, L.away.score, false)}${mid}${team(H, L.home.score, true)}</div>${situ}${wp}${last}${betsHtml}${L.feed?.length ? liveSect(L, 'plays', 'Play by play', ' lplays') : ''}${L.box?.teams.some(t => t.cats.length) ? liveSect(L, 'box', 'Box score', '') : ''}${props}</article>`;
+  }).join('')}</div>`; });
 }
 
 // ------------------------------------------------------------ local real-time mode (page served from your PC)
@@ -2216,7 +2277,7 @@ async function pollLocal() {
         home: { abbr: side.home.team.abbreviation, score: side.home.score }, away: { abbr: side.away.team.abbreviation, score: side.away.score },
         poss: byId[sit.possession] || null, dd: sit.downDistanceText || sit.shortDownDistanceText || null, rz: !!sit.isRedZone, last: sit.lastPlay?.text || null,
         wp: sm?.winprobability?.length ? sm.winprobability[sm.winprobability.length - 1].homeWinPercentage : sit.lastPlay?.probability?.homeWinPercentage ?? null,
-        players: sm ? parsePlayers(sm) : {} };
+        players: sm ? parsePlayers(sm) : {}, box: sm ? parseBox(sm) : null, feed: sm ? parsePlays(sm, byId) : [] };
     }) };
     renderLive(); renderSpot(); if (!$('#view-bets').hidden) renderBets();
   } catch (err) { $('#liveMode').textContent = 'Could not reach ESPN for live scores: ' + err.message; }
