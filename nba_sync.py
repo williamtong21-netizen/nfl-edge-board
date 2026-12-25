@@ -375,7 +375,7 @@ def main():
              "odds": {"source": "ESPN (DraftKings)"}, "report": report, "nbaModel": {"mktW": MKT_W},
              "injReport": {"at": off["at"], "url": off["url"], "n": n_off} if off else None, "q1": q1rep, "games": games, "arbs": gaps}
     sync.save(os.path.join(sync.OUT, "slate.json"), slate)
-    sync.save(os.path.join(sync.OUT, "props-0.json"), {"sync": stamp, "part": 0, "games": props})
+    sync.save(os.path.join(sync.OUT, "props-0.json"), {"sync": stamp, "part": 0, "games": sync.live_props(games, props, sync.OUT)})
     sync.save(os.path.join(sync.OUT, "history.json"), hist)
     res = record(games, season)
     sync.save(os.path.join(sync.OUT, "results.json"), res)

@@ -727,6 +727,18 @@ def chunk(rows, limit=180_000):
     return chunks
 
 
+def live_props(games, props, out):
+    """The books pull props at kickoff: keep the last published ones while a game is on, so the Live tab can track them.
+    Call before the old props files in out are deleted. Output only: picks, grading and alerts still use props."""
+    old = {}
+    for f in os.listdir(out):
+        if not f.startswith("props-"): continue
+        try:
+            with open(os.path.join(out, f), encoding="utf-8") as fh: old.update(json.load(fh)["games"])
+        except (json.JSONDecodeError, KeyError) as e: print("old props unreadable", f, e, file=sys.stderr)
+    return {**props, **{g["id"]: old[g["id"]] for g in games if g["state"] == "in" and not props.get(g["id"]) and old.get(g["id"])}}
+
+
 # ---------------------------------------------------------------- main
 def main():
     try:
@@ -928,7 +940,7 @@ def main():
     except Exception as e:
         import traceback; traceback.print_exc(); print("sim report card failed", e, file=sys.stderr)
     lu = lineups(games)
-    chunks, lchunks, pchunks = chunk(props), chunk(lu), chunk(pages)
+    chunks, lchunks, pchunks = chunk(live_props(games, props, OUT)), chunk(lu), chunk(pages)
     for f in os.listdir(OUT):
         if f.startswith(("props-", "lineups-", "players-")): os.remove(os.path.join(OUT, f))
     manifest = [{"collection": "slate", "doc_id": "current", "file": "out/slate.json"},
