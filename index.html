@@ -4919,7 +4919,7 @@ function biRender() {
       ${t.legs.map((l, i) => leg(l, n, i)).join('')}
       <div class="stake-row">${t.chk ? '<span class="chk">Check the amount and odds</span>' : ''}<label>Bet ($)<input data-bi="stake" inputmode="decimal" value="${esc(t.stake ?? '')}" placeholder="amount"></label><label>Odds<input data-bi="odds" value="${t.odds ? fmtOdds(t.odds) : ''}" placeholder="-110"></label><button class="btn primary" data-bisave="${n}">Save this bet</button></div></div>`).join('')}`
     : `<p><b>I couldn't match any bets.</b></p><p class="note">I look for players and teams in ${sport} games on the board right now. For another sport, switch to it at the top first. Make sure every leg is showing, and use a screenshot instead of a photo of the screen.</p>`)
-    + `<details class="howto"><summary>What I read</summary><pre class="note" style="white-space:pre-wrap">${esc(BI.text || '')}</pre></details><div class="row"><button class="btn" data-bipick>Pick another screenshot</button><button class="btn small" data-biclose>Done</button></div>`;
+    + `<details class="howto"${BI.tickets.length ? '' : ' open'}><summary>What I read</summary><pre class="note" style="white-space:pre-wrap">${esc(BI.text || '')}</pre><p class="note">App version ${esc(document.lastModified)}</p></details><div class="row"><button class="btn" data-bipick>Pick another screenshot</button><button class="btn small" data-biclose>Done</button></div>`;
 }
 async function biSave(n) {
   const tk = document.querySelector(`#betImport [data-tk="${n}"]`), val = k => tk.querySelector(`[data-bi="${k}"]`)?.value || '', numv = v => { const x = parseFloat(String(v).replace(/[$,]/g, '')); return Number.isFinite(x) ? x : null; };
