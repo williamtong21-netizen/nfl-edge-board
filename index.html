@@ -2473,7 +2473,7 @@ async function loadLocalData() {
 }
 async function startLocal() {
   S.localLive = true;
-  document.head.append(Object.assign(document.createElement('script'), { type: 'module', src: 'live3d/home.js' }));   // the 3D campus home screen
+  document.head.append(Object.assign(document.createElement('script'), { type: 'module', src: 'live3d/home.js?v=1413bd9262' }));   // the 3D campus home screen
   S.db = LocalDB;
   LocalDB.collection('bets').onSnapshot(q => { S.bets = q.docs.map(d => ({ id: d.id, ...d.data() })); renderBets(); renderLive(); });
   LocalDB.doc('settings/main').onSnapshot(snap => { S.settings = snap.exists ? snap.data() : {}; if (document.activeElement !== $('#unitSize')) $('#unitSize').value = S.settings.unitSize ?? ''; renderBets(); });
