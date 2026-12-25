@@ -4779,7 +4779,7 @@ function parseSlip(text, games, pool, stats) {
   const who = line => {   // best roster match for any run of 1-4 words
     const w = line.split(' '); let best = null;
     for (let i = 0; i < w.length; i++) for (let n = 1; n <= 4 && i + n <= w.length; n++) {
-      const k = pKey(w.slice(i, i + n).join(' ')); if (k.length < 6 || k.length > 26) continue;
+      const k = pKey(w.slice(i, i + n).join(' ')); if (k.length < 5 || k.length > 26) continue;   // "Bo Nix" is 5
       for (const p of people) { const max = Math.floor(p.k.length / 6), d = k === p.k ? 0 : editDist(k, p.k, max); if (d <= max && (!best || d < best.d || d === best.d && n < best.n)) best = { p, d, i, n }; }
     }
     return best && { ...best, before: w.slice(0, best.i).join(' '), after: w.slice(best.i + best.n).join(' ') };
