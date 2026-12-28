@@ -1228,6 +1228,7 @@ body.simopen{overflow:hidden}
 .mbform{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;margin-top:12px;align-items:end}
 .mbform label{display:flex;flex-direction:column;gap:4px;font-size:12px;color:var(--muted)}.mbform .full,.mbform .mbkinds,.mbform>.note{grid-column:1/-1}
 .mbform input,.mbform select{width:100%;min-height:38px;font-size:15px}
+@media (pointer:coarse){input,select,textarea{font-size:16px!important}}   /* iPhones zoom the whole page in when a box's text is under 16px */
 .mbkinds{display:flex;flex-wrap:wrap;gap:6px}
 .mbform [data-mbadd]{min-height:38px}
 .mbline{display:flex;flex-direction:column;gap:6px}
@@ -4870,8 +4871,8 @@ function slipWorker(say) {
     return w;
   })().catch(e => { slipReader = null; throw e; });
 }
-async function slipImage(file, colour) {   // bigger, grey, dark text on white: what the reader is best at
-  const im = await createImageBitmap(file), k = im.width < 1200 ? Math.min(3, 2400 / im.width) : Math.min(1.5, 3000 / im.width), c = document.createElement('canvas');
+async function slipImage(file, colour) {   // bigger, grey, dark text on white: what the reader is best at. Capped at 9 megapixels: iPhones can't draw past about 16
+  const im = await createImageBitmap(file), k = Math.min(im.width < 1200 ? Math.min(3, 2400 / im.width) : Math.min(1.5, 3000 / im.width), Math.sqrt(9e6 / im.width / im.height)), c = document.createElement('canvas');
   c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
   const x = c.getContext('2d', { willReadFrequently: true }); x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height);
   const d = x.getImageData(0, 0, c.width, c.height), a = d.data; let sum = 0;
@@ -4900,7 +4901,7 @@ async function biRead(files) {
       const n = files.length > 1 ? ` ${i + 1} of ${files.length}` : '', w = await slipWorker(p => { if (d.open) BI.say?.(p); });
       BI.say = p => say(`Reading screenshot${n}… ${p}%`); BI.say(0);
       const read = async colour => { const { text: t, confidence } = (await w.recognize(await slipImage(f, colour))).data; text += t + '\n'; return { sure: confidence, r: parseSlip(t, S.slate?.games || [], slipPool(), biStats()) }; };
-      const one = await read(false), two = slipDone(one.r) ? null : await read(true), got = mergeReads(one.r, two?.r || []);
+      const one = await read(false), two = slipDone(one.r) ? null : (BI.say = p => say(`Taking a second look${n}… ${p}%`), await read(true)), got = mergeReads(one.r, two?.r || []);
       if (Math.min(one.sure, two?.sure ?? 100) < 70) for (const k of got) { k.chk = true; for (const l of k.legs) l.chk = true; }   // clean phone screenshots score 77+, small or blurry ones 40-67
       BI.tickets.push(...got);
     }
@@ -4945,7 +4946,7 @@ async function biSave(n) {
   } catch (e) { toast('Could not save: ' + (e.message || e.code)); }
 }
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-betimport],[data-bipick]')) { biDialog(); const f = $('#biFile'); f.value = ''; f.click(); }
+  if (e.target.closest('[data-betimport],[data-bipick]')) { biDialog(); const f = $('#biFile'); f.value = ''; f.click(); slipWorker(p => BI.say?.(p)).catch(() => {}); }   // load the reader while they pick the picture
   else if (e.target.closest('[data-biclose]')) $('#betImport').close();
   else { const b = e.target.closest('[data-bisave]'); if (b) biSave(+b.dataset.bisave); }
 });
