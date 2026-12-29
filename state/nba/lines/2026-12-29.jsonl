@@ -406,3 +406,70 @@
 {"t":"2026-12-29T00:53:36+00:00","g":"401910223","tip":"2026-12-31T02:00Z","outs":{"home":["Dillon Brooks","Koa Peat","Mark Williams"],"away":["Ariel Hukporti"]}}
 {"t":"2026-12-29T00:53:36+00:00","g":"401910224","tip":"2026-12-31T02:00Z","outs":{"home":["Darryn Peterson","Josh Green"],"away":["Miles McBride","Mohamed Diawara"]}}
 {"t":"2026-12-29T00:53:36+00:00","g":"401910225","tip":"2026-12-31T03:00Z","outs":{"home":["Al Horford","De'Anthony Melton","Draymond Green","Moses Moody","Stephen Curry"],"away":[]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","tip":"2026-12-29T03:30Z","outs":{"home":["DeMar DeRozan","Rui Hachimura","Spencer Jones","Trevon Brazile"],"away":["Anthony Edwards","Bones Hyland","Jaylen Clark","Joan Beringer","Jonathan Kuminga","Terrence Shannon Jr."]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3138196","n":"Cameron Johnson","tm":"DEN","m":"Points","l":12.5,"dk":"-104","km":null,"po":0.468,"pm":0.415,"pr":11.3}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3138196","n":"Cameron Johnson","tm":"DEN","m":"Rebounds","l":3.5,"dk":"-105","km":0.49,"po":0.482,"pm":0.45,"pr":3.5}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3138196","n":"Cameron Johnson","tm":"DEN","m":"Assists","l":2.5,"dk":"+131","km":null,"po":0.4,"pm":0.367,"pr":2.2}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3138196","n":"Cameron Johnson","tm":"DEN","m":"Threes","l":2.5,"dk":"+143","km":0.33,"po":0.31,"pm":0.229,"pr":1.6}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"5061585","n":"Isaiah Evans","tm":"MIN","m":"Points","l":6.5,"dk":"-105","km":null,"po":0.392,"pm":0.03,"pr":1.4}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"5061585","n":"Isaiah Evans","tm":"MIN","m":"Threes","l":1.5,"dk":"+143","km":null,"po":0.317,"pm":0.03,"pr":0.1}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3936099","n":"Derrick Jones Jr.","tm":"DEN","m":"Points","l":10.5,"dk":"-110","km":null,"po":0.494,"pm":0.492,"pr":10.4}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3936099","n":"Derrick Jones Jr.","tm":"DEN","m":"Rebounds","l":4.5,"dk":"-114","km":null,"po":0.506,"pm":0.517,"pr":5.0}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3936099","n":"Derrick Jones Jr.","tm":"DEN","m":"Threes","l":1.5,"dk":"+152","km":0.35,"po":0.338,"pm":0.289,"pr":1.1}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3936299","n":"Jamal Murray","tm":"DEN","m":"Points","l":26.5,"dk":"-110","km":null,"po":0.501,"pm":0.529,"pr":27.2}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3936299","n":"Jamal Murray","tm":"DEN","m":"Rebounds","l":4.5,"dk":"+113","km":null,"po":0.433,"pm":0.396,"pr":4.2}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3936299","n":"Jamal Murray","tm":"DEN","m":"Assists","l":5.5,"dk":"-118","km":0.485,"po":0.473,"pm":0.425,"pr":5.4}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3936299","n":"Jamal Murray","tm":"DEN","m":"Threes","l":3.5,"dk":"+130","km":0.36,"po":0.365,"pm":0.387,"pr":3.2}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4431767","n":"Christian Braun","tm":"DEN","m":"Points","l":10.5,"dk":"-117","km":null,"po":0.506,"pm":0.496,"pr":10.4}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4431767","n":"Christian Braun","tm":"DEN","m":"Rebounds","l":4.5,"dk":"+126","km":null,"po":0.406,"pm":0.364,"pr":4.0}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4431767","n":"Christian Braun","tm":"DEN","m":"Assists","l":2.5,"dk":"+120","km":null,"po":0.413,"pm":0.348,"pr":2.1}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4431767","n":"Christian Braun","tm":"DEN","m":"Threes","l":1.5,"dk":"+135","km":0.385,"po":0.367,"pm":0.297,"pr":1.1}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"2991139","n":"Kris Dunn","tm":"DEN","m":"Points","l":5.5,"dk":"-112","km":null,"po":0.476,"pm":0.388,"pr":4.5}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"2991139","n":"Kris Dunn","tm":"DEN","m":"Rebounds","l":3.5,"dk":"+121","km":0.41,"po":0.413,"pm":0.423,"pr":3.4}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"2991139","n":"Kris Dunn","tm":"DEN","m":"Assists","l":3.5,"dk":"+115","km":0.415,"po":0.414,"pm":0.411,"pr":3.3}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4895758","n":"Cody Williams","tm":"MIN","m":"Points","l":5.5,"dk":"-113","km":null,"po":0.415,"pm":0.073,"pr":1.8}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3112335","n":"Nikola Jokic","tm":"DEN","m":"Points","l":25.5,"dk":"-111","km":null,"po":0.462,"pm":0.323,"pr":21.6}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3112335","n":"Nikola Jokic","tm":"DEN","m":"Rebounds","l":11.5,"dk":"+107","km":null,"po":0.418,"pm":0.265,"pr":9.1}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3112335","n":"Nikola Jokic","tm":"DEN","m":"Assists","l":9.5,"dk":"-102","km":null,"po":0.464,"pm":0.414,"pr":9.1}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3112335","n":"Nikola Jokic","tm":"DEN","m":"Threes","l":1.5,"dk":"+111","km":null,"po":0.416,"pm":0.292,"pr":1.1}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3934673","n":"Donte DiVincenzo","tm":"MIN","m":"Points","l":10.5,"dk":"-103","km":null,"po":0.489,"pm":0.531,"pr":10.9}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3934673","n":"Donte DiVincenzo","tm":"MIN","m":"Rebounds","l":2.5,"dk":"-156","km":null,"po":0.552,"pm":0.462,"pr":2.6}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3934673","n":"Donte DiVincenzo","tm":"MIN","m":"Assists","l":2.5,"dk":"-167","km":null,"po":0.582,"pm":0.551,"pr":3.1}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3934673","n":"Donte DiVincenzo","tm":"MIN","m":"Threes","l":2.5,"dk":"+104","km":0.455,"po":0.466,"pm":0.509,"pr":2.9}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3032976","n":"Rudy Gobert","tm":"MIN","m":"Points","l":11.5,"dk":"-111","km":null,"po":0.504,"pm":0.537,"pr":12.0}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3032976","n":"Rudy Gobert","tm":"MIN","m":"Rebounds","l":11.5,"dk":"+104","km":0.455,"po":0.451,"pm":0.437,"pr":11.3}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3032976","n":"Rudy Gobert","tm":"MIN","m":"Assists","l":2.5,"dk":"+133","km":null,"po":0.427,"pm":0.514,"pr":2.9}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4397002","n":"Ayo Dosunmu","tm":"MIN","m":"Points","l":18.5,"dk":"-116","km":null,"po":0.491,"pm":0.429,"pr":17.2}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4397002","n":"Ayo Dosunmu","tm":"MIN","m":"Rebounds","l":4.5,"dk":"+114","km":null,"po":0.429,"pm":0.385,"pr":4.1}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4397002","n":"Ayo Dosunmu","tm":"MIN","m":"Assists","l":4.5,"dk":"+114","km":null,"po":0.431,"pm":0.392,"pr":4.2}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4397002","n":"Ayo Dosunmu","tm":"MIN","m":"Threes","l":1.5,"dk":"-177","km":0.575,"po":0.566,"pm":0.532,"pr":1.9}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4432181","n":"Julian Strawther","tm":"DEN","m":"Points","l":11.5,"dk":"-117","km":null,"po":0.505,"pm":0.493,"pr":11.4}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4432181","n":"Julian Strawther","tm":"DEN","m":"Rebounds","l":2.5,"dk":"-153","km":null,"po":0.564,"pm":0.537,"pr":3.0}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4432181","n":"Julian Strawther","tm":"DEN","m":"Assists","l":1.5,"dk":"-146","km":0.545,"po":0.539,"pm":0.513,"pr":1.8}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4432181","n":"Julian Strawther","tm":"DEN","m":"Threes","l":1.5,"dk":"-139","km":0.52,"po":0.493,"pm":0.384,"pr":1.4}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4432816","n":"LaMelo Ball","tm":"MIN","m":"Points","l":21.5,"dk":"-118","km":null,"po":0.505,"pm":0.482,"pr":21.1}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4432816","n":"LaMelo Ball","tm":"MIN","m":"Rebounds","l":4.5,"dk":"-139","km":null,"po":0.545,"pm":0.527,"pr":5.1}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4432816","n":"LaMelo Ball","tm":"MIN","m":"Assists","l":7.5,"dk":"-108","km":0.445,"po":0.441,"pm":0.425,"pr":7.3}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4432816","n":"LaMelo Ball","tm":"MIN","m":"Threes","l":3.5,"dk":"-106","km":0.47,"po":0.469,"pm":0.464,"pr":3.7}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3136196","n":"Trey Lyles","tm":"MIN","m":"Points","l":9.5,"dk":"+101","km":0.455,"po":0.449,"pm":0.426,"pr":8.6}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3136196","n":"Trey Lyles","tm":"MIN","m":"Rebounds","l":5.5,"dk":"-139","km":0.515,"po":0.516,"pm":0.519,"pr":6.1}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"3136196","n":"Trey Lyles","tm":"MIN","m":"Threes","l":1.5,"dk":"-111","km":0.485,"po":0.477,"pm":0.443,"pr":1.6}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4431671","n":"Jaden McDaniels","tm":"MIN","m":"Points","l":18.5,"dk":"-121","km":null,"po":0.503,"pm":0.445,"pr":17.5}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4431671","n":"Jaden McDaniels","tm":"MIN","m":"Rebounds","l":5.5,"dk":"-141","km":0.535,"po":0.543,"pm":0.575,"pr":6.6}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4431671","n":"Jaden McDaniels","tm":"MIN","m":"Assists","l":3.5,"dk":"-125","km":0.485,"po":0.487,"pm":0.494,"pr":3.8}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910210","pid":"4431671","n":"Jaden McDaniels","tm":"MIN","m":"Threes","l":1.5,"dk":"-114","km":0.455,"po":0.45,"pm":0.429,"pr":1.5}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910211","tip":"2026-12-30T00:00Z","outs":{"home":["Aaron Wiggins","Asa Newell","Henri Veesaar","Jalen Johnson","Mouhamed Gueye"],"away":["Jalen Smith","Jaylin Sellers","Tobe Awaka"]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910212","tip":"2026-12-30T00:00Z","outs":{"home":["Coby White","Kon Knueppel"],"away":["Franz Wagner","Goga Bitadze","Izaiyah Nelson","Jonathan Isaac","Noah Penda","Paolo Banchero"]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910213","tip":"2026-12-30T00:00Z","outs":{"home":["Ben Sheppard","Quenton Jackson","Tyrese Haliburton"],"away":["Bradley Beal","Jordan Miller","Nick Martinelli"]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910214","tip":"2026-12-30T01:00Z","outs":{"home":["Dereck Lively II","Jett Howard","Kyrie Irving","P.J. Washington","Tobi Lawal"],"away":["Tre Donaldson","Vladislav Goldin"]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910215","tip":"2026-12-30T01:00Z","outs":{"home":["GG Jackson","Karim Lopez","Quinten Post","Richie Saunders","Ty Jerome"],"away":["De'Aaron Fox","Jayden Quaintance","Keldon Johnson"]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910216","tip":"2026-12-30T01:00Z","outs":{"home":["Ajay Mitchell","Cason Wallace","Chet Holmgren","Jalen Williams","Jaylin Williams","Thomas Sorber"],"away":["Jaime Jaquez Jr.","Kam Jones","Kyle Kuzma","Myles Turner"]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910217","tip":"2026-12-30T03:00Z","outs":{"home":["Chris Youngblood","Shaedon Sharpe","Vit Krejci"],"away":["Ben Saraf","Chaney Johnson","Drake Powell","Nolan Traore"]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910218","tip":"2026-12-30T03:00Z","outs":{"home":["Ben Simmons","Jonathan Mogbo","Keegan Murray","Leaky Black","Sean Pedulla"],"away":["Ariel Hukporti"]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910219","tip":"2026-12-30T03:30Z","outs":{"home":["Cameron Carr"],"away":["Bruce Thornton","Julian Phillips","Quadir Copeland"]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910220","tip":"2026-12-31T00:00Z","outs":{"home":["Cade Cunningham","Jalen Duren","Taurean Prince"],"away":[]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910221","tip":"2026-12-31T00:30Z","outs":{"home":["Kawhi Leonard","Scottie Barnes","Trayce Jackson-Davis"],"away":["Jamir Watkins","Justin Champagnie","Tristan Vukcevic"]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910222","tip":"2026-12-31T01:00Z","outs":{"home":["Jalen Smith"],"away":[]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910223","tip":"2026-12-31T02:00Z","outs":{"home":["Dillon Brooks","Koa Peat","Mark Williams"],"away":["Ariel Hukporti"]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910224","tip":"2026-12-31T02:00Z","outs":{"home":["Darryn Peterson","Josh Green"],"away":["Miles McBride","Mohamed Diawara"]}}
+{"t":"2026-12-29T02:44:17+00:00","g":"401910225","tip":"2026-12-31T03:00Z","outs":{"home":["Al Horford","De'Anthony Melton","Draymond Green","Moses Moody","Stephen Curry"],"away":[]}}
